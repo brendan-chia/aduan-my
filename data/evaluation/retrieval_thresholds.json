@@ -1,0 +1,5 @@
+{
+  "hybrid_recall_at_1": 0.60,
+  "hybrid_recall_at_3": 0.90,
+  "hybrid_mean_reciprocal_rank": 0.70
+}

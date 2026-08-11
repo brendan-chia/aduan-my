@@ -1,0 +1,1453 @@
+{
+  "schema_version": 1,
+  "dataset_version": "synthetic-retrieval-v1",
+  "dataset_sha256": "36d2fdf90324dbcf422584624e12025fcf4d0a7a33f600d31310164606467541",
+  "corpus_version": "synthetic-learning-v1",
+  "config": {
+    "dense_candidates": 20,
+    "lexical_candidates": 20,
+    "final_top_k": 5,
+    "rrf_k": 60
+  },
+  "modes": [
+    {
+      "mode": "dense",
+      "overall": {
+        "total_questions": 24,
+        "answerable_questions": 18,
+        "recall_at_1": 0.8888888888888888,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mean_reciprocal_rank": 0.9444444444444444,
+        "zero_result_rate": 0.0
+      },
+      "by_language": [
+        {
+          "language": "english",
+          "metrics": {
+            "total_questions": 8,
+            "answerable_questions": 6,
+            "recall_at_1": 0.8333333333333334,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mean_reciprocal_rank": 0.9166666666666666,
+            "zero_result_rate": 0.0
+          }
+        },
+        {
+          "language": "bahasa_melayu",
+          "metrics": {
+            "total_questions": 8,
+            "answerable_questions": 6,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mean_reciprocal_rank": 1.0,
+            "zero_result_rate": 0.0
+          }
+        },
+        {
+          "language": "mixed_bm_english",
+          "metrics": {
+            "total_questions": 8,
+            "answerable_questions": 6,
+            "recall_at_1": 0.8333333333333334,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mean_reciprocal_rank": 0.9166666666666666,
+            "zero_result_rate": 0.0
+          }
+        }
+      ],
+      "queries": [
+        {
+          "item_id": "eval_en_01",
+          "language": "english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_en_02",
+          "language": "english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_en_03",
+          "language": "english",
+          "is_answerable": true,
+          "first_relevant_rank": 2,
+          "result_chunk_ids": [
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_en_04",
+          "language": "english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_en_05",
+          "language": "english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_en_06",
+          "language": "english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_en_07",
+          "language": "english",
+          "is_answerable": false,
+          "first_relevant_rank": null,
+          "result_chunk_ids": [
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_6ba6b986991fe4ba6ffa3f51a26f4077a3842310b5084e6a5424461160d19a7b",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6"
+          ],
+          "result_document_ids": [
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_en_08",
+          "language": "english",
+          "is_answerable": false,
+          "first_relevant_rank": null,
+          "result_chunk_ids": [
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_6ba6b986991fe4ba6ffa3f51a26f4077a3842310b5084e6a5424461160d19a7b"
+          ],
+          "result_document_ids": [
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d"
+          ]
+        },
+        {
+          "item_id": "eval_bm_01",
+          "language": "bahasa_melayu",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_bm_02",
+          "language": "bahasa_melayu",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_bm_03",
+          "language": "bahasa_melayu",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_bm_04",
+          "language": "bahasa_melayu",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d"
+          ]
+        },
+        {
+          "item_id": "eval_bm_05",
+          "language": "bahasa_melayu",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_bm_06",
+          "language": "bahasa_melayu",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_bm_07",
+          "language": "bahasa_melayu",
+          "is_answerable": false,
+          "first_relevant_rank": null,
+          "result_chunk_ids": [
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_bm_08",
+          "language": "bahasa_melayu",
+          "is_answerable": false,
+          "first_relevant_rank": null,
+          "result_chunk_ids": [
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_6ba6b986991fe4ba6ffa3f51a26f4077a3842310b5084e6a5424461160d19a7b"
+          ],
+          "result_document_ids": [
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d"
+          ]
+        },
+        {
+          "item_id": "eval_mix_01",
+          "language": "mixed_bm_english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_mix_02",
+          "language": "mixed_bm_english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_mix_03",
+          "language": "mixed_bm_english",
+          "is_answerable": true,
+          "first_relevant_rank": 2,
+          "result_chunk_ids": [
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_mix_04",
+          "language": "mixed_bm_english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_mix_05",
+          "language": "mixed_bm_english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_mix_06",
+          "language": "mixed_bm_english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_mix_07",
+          "language": "mixed_bm_english",
+          "is_answerable": false,
+          "first_relevant_rank": null,
+          "result_chunk_ids": [
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_6ba6b986991fe4ba6ffa3f51a26f4077a3842310b5084e6a5424461160d19a7b"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d"
+          ]
+        },
+        {
+          "item_id": "eval_mix_08",
+          "language": "mixed_bm_english",
+          "is_answerable": false,
+          "first_relevant_rank": null,
+          "result_chunk_ids": [
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "lexical",
+      "overall": {
+        "total_questions": 24,
+        "answerable_questions": 18,
+        "recall_at_1": 0.5555555555555556,
+        "recall_at_3": 0.6666666666666666,
+        "recall_at_5": 0.6666666666666666,
+        "mean_reciprocal_rank": 0.6111111111111112,
+        "zero_result_rate": 0.4166666666666667
+      },
+      "by_language": [
+        {
+          "language": "english",
+          "metrics": {
+            "total_questions": 8,
+            "answerable_questions": 6,
+            "recall_at_1": 0.8333333333333334,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mean_reciprocal_rank": 0.9166666666666666,
+            "zero_result_rate": 0.0
+          }
+        },
+        {
+          "language": "bahasa_melayu",
+          "metrics": {
+            "total_questions": 8,
+            "answerable_questions": 6,
+            "recall_at_1": 0.0,
+            "recall_at_3": 0.0,
+            "recall_at_5": 0.0,
+            "mean_reciprocal_rank": 0.0,
+            "zero_result_rate": 1.0
+          }
+        },
+        {
+          "language": "mixed_bm_english",
+          "metrics": {
+            "total_questions": 8,
+            "answerable_questions": 6,
+            "recall_at_1": 0.8333333333333334,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mean_reciprocal_rank": 0.9166666666666666,
+            "zero_result_rate": 0.25
+          }
+        }
+      ],
+      "queries": [
+        {
+          "item_id": "eval_en_01",
+          "language": "english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c"
+          ],
+          "result_document_ids": [
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d"
+          ]
+        },
+        {
+          "item_id": "eval_en_02",
+          "language": "english",
+          "is_answerable": true,
+          "first_relevant_rank": 2,
+          "result_chunk_ids": [
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_en_03",
+          "language": "english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135"
+          ],
+          "result_document_ids": [
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_en_04",
+          "language": "english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_en_05",
+          "language": "english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_6ba6b986991fe4ba6ffa3f51a26f4077a3842310b5084e6a5424461160d19a7b",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_en_06",
+          "language": "english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_en_07",
+          "language": "english",
+          "is_answerable": false,
+          "first_relevant_rank": null,
+          "result_chunk_ids": [
+            "chunk_v1_6ba6b986991fe4ba6ffa3f51a26f4077a3842310b5084e6a5424461160d19a7b",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_en_08",
+          "language": "english",
+          "is_answerable": false,
+          "first_relevant_rank": null,
+          "result_chunk_ids": [
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d"
+          ]
+        },
+        {
+          "item_id": "eval_bm_01",
+          "language": "bahasa_melayu",
+          "is_answerable": true,
+          "first_relevant_rank": null,
+          "result_chunk_ids": [],
+          "result_document_ids": []
+        },
+        {
+          "item_id": "eval_bm_02",
+          "language": "bahasa_melayu",
+          "is_answerable": true,
+          "first_relevant_rank": null,
+          "result_chunk_ids": [],
+          "result_document_ids": []
+        },
+        {
+          "item_id": "eval_bm_03",
+          "language": "bahasa_melayu",
+          "is_answerable": true,
+          "first_relevant_rank": null,
+          "result_chunk_ids": [],
+          "result_document_ids": []
+        },
+        {
+          "item_id": "eval_bm_04",
+          "language": "bahasa_melayu",
+          "is_answerable": true,
+          "first_relevant_rank": null,
+          "result_chunk_ids": [],
+          "result_document_ids": []
+        },
+        {
+          "item_id": "eval_bm_05",
+          "language": "bahasa_melayu",
+          "is_answerable": true,
+          "first_relevant_rank": null,
+          "result_chunk_ids": [],
+          "result_document_ids": []
+        },
+        {
+          "item_id": "eval_bm_06",
+          "language": "bahasa_melayu",
+          "is_answerable": true,
+          "first_relevant_rank": null,
+          "result_chunk_ids": [],
+          "result_document_ids": []
+        },
+        {
+          "item_id": "eval_bm_07",
+          "language": "bahasa_melayu",
+          "is_answerable": false,
+          "first_relevant_rank": null,
+          "result_chunk_ids": [],
+          "result_document_ids": []
+        },
+        {
+          "item_id": "eval_bm_08",
+          "language": "bahasa_melayu",
+          "is_answerable": false,
+          "first_relevant_rank": null,
+          "result_chunk_ids": [],
+          "result_document_ids": []
+        },
+        {
+          "item_id": "eval_mix_01",
+          "language": "mixed_bm_english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6"
+          ],
+          "result_document_ids": [
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_mix_02",
+          "language": "mixed_bm_english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6"
+          ],
+          "result_document_ids": [
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_mix_03",
+          "language": "mixed_bm_english",
+          "is_answerable": true,
+          "first_relevant_rank": 2,
+          "result_chunk_ids": [
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_mix_04",
+          "language": "mixed_bm_english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d"
+          ]
+        },
+        {
+          "item_id": "eval_mix_05",
+          "language": "mixed_bm_english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_6ba6b986991fe4ba6ffa3f51a26f4077a3842310b5084e6a5424461160d19a7b",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_mix_06",
+          "language": "mixed_bm_english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_mix_07",
+          "language": "mixed_bm_english",
+          "is_answerable": false,
+          "first_relevant_rank": null,
+          "result_chunk_ids": [],
+          "result_document_ids": []
+        },
+        {
+          "item_id": "eval_mix_08",
+          "language": "mixed_bm_english",
+          "is_answerable": false,
+          "first_relevant_rank": null,
+          "result_chunk_ids": [],
+          "result_document_ids": []
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "overall": {
+        "total_questions": 24,
+        "answerable_questions": 18,
+        "recall_at_1": 0.9444444444444444,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mean_reciprocal_rank": 0.9722222222222222,
+        "zero_result_rate": 0.0
+      },
+      "by_language": [
+        {
+          "language": "english",
+          "metrics": {
+            "total_questions": 8,
+            "answerable_questions": 6,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mean_reciprocal_rank": 1.0,
+            "zero_result_rate": 0.0
+          }
+        },
+        {
+          "language": "bahasa_melayu",
+          "metrics": {
+            "total_questions": 8,
+            "answerable_questions": 6,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mean_reciprocal_rank": 1.0,
+            "zero_result_rate": 0.0
+          }
+        },
+        {
+          "language": "mixed_bm_english",
+          "metrics": {
+            "total_questions": 8,
+            "answerable_questions": 6,
+            "recall_at_1": 0.8333333333333334,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mean_reciprocal_rank": 0.9166666666666666,
+            "zero_result_rate": 0.0
+          }
+        }
+      ],
+      "queries": [
+        {
+          "item_id": "eval_en_01",
+          "language": "english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135"
+          ],
+          "result_document_ids": [
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_en_02",
+          "language": "english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_en_03",
+          "language": "english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_en_04",
+          "language": "english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_en_05",
+          "language": "english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_6ba6b986991fe4ba6ffa3f51a26f4077a3842310b5084e6a5424461160d19a7b"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d"
+          ]
+        },
+        {
+          "item_id": "eval_en_06",
+          "language": "english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_en_07",
+          "language": "english",
+          "is_answerable": false,
+          "first_relevant_rank": null,
+          "result_chunk_ids": [
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b",
+            "chunk_v1_6ba6b986991fe4ba6ffa3f51a26f4077a3842310b5084e6a5424461160d19a7b",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c"
+          ],
+          "result_document_ids": [
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d"
+          ]
+        },
+        {
+          "item_id": "eval_en_08",
+          "language": "english",
+          "is_answerable": false,
+          "first_relevant_rank": null,
+          "result_chunk_ids": [
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_6ba6b986991fe4ba6ffa3f51a26f4077a3842310b5084e6a5424461160d19a7b"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d"
+          ]
+        },
+        {
+          "item_id": "eval_bm_01",
+          "language": "bahasa_melayu",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_bm_02",
+          "language": "bahasa_melayu",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_bm_03",
+          "language": "bahasa_melayu",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_bm_04",
+          "language": "bahasa_melayu",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d"
+          ]
+        },
+        {
+          "item_id": "eval_bm_05",
+          "language": "bahasa_melayu",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_bm_06",
+          "language": "bahasa_melayu",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_bm_07",
+          "language": "bahasa_melayu",
+          "is_answerable": false,
+          "first_relevant_rank": null,
+          "result_chunk_ids": [
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_bm_08",
+          "language": "bahasa_melayu",
+          "is_answerable": false,
+          "first_relevant_rank": null,
+          "result_chunk_ids": [
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_6ba6b986991fe4ba6ffa3f51a26f4077a3842310b5084e6a5424461160d19a7b"
+          ],
+          "result_document_ids": [
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d"
+          ]
+        },
+        {
+          "item_id": "eval_mix_01",
+          "language": "mixed_bm_english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_mix_02",
+          "language": "mixed_bm_english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_mix_03",
+          "language": "mixed_bm_english",
+          "is_answerable": true,
+          "first_relevant_rank": 2,
+          "result_chunk_ids": [
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_mix_04",
+          "language": "mixed_bm_english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_mix_05",
+          "language": "mixed_bm_english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_6ba6b986991fe4ba6ffa3f51a26f4077a3842310b5084e6a5424461160d19a7b",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d"
+          ]
+        },
+        {
+          "item_id": "eval_mix_06",
+          "language": "mixed_bm_english",
+          "is_answerable": true,
+          "first_relevant_rank": 1,
+          "result_chunk_ids": [
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        },
+        {
+          "item_id": "eval_mix_07",
+          "language": "mixed_bm_english",
+          "is_answerable": false,
+          "first_relevant_rank": null,
+          "result_chunk_ids": [
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_6ba6b986991fe4ba6ffa3f51a26f4077a3842310b5084e6a5424461160d19a7b"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d"
+          ]
+        },
+        {
+          "item_id": "eval_mix_08",
+          "language": "mixed_bm_english",
+          "is_answerable": false,
+          "first_relevant_rank": null,
+          "result_chunk_ids": [
+            "chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c",
+            "chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135",
+            "chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a",
+            "chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6",
+            "chunk_v1_82581d4d74bee73a994894b7c0df98b35af81d6e0901cbbabf6e58303ef8426b"
+          ],
+          "result_document_ids": [
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405",
+            "document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"
+          ]
+        }
+      ]
+    }
+  ],
+  "threshold_checks": [
+    {
+      "name": "hybrid_recall_at_1",
+      "actual": 0.9444444444444444,
+      "minimum": 0.6,
+      "passed": true
+    },
+    {
+      "name": "hybrid_recall_at_3",
+      "actual": 1.0,
+      "minimum": 0.9,
+      "passed": true
+    },
+    {
+      "name": "hybrid_mean_reciprocal_rank",
+      "actual": 0.9722222222222222,
+      "minimum": 0.7,
+      "passed": true
+    }
+  ],
+  "regression_passed": true
+}

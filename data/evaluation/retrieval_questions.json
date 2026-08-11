@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "dataset_version": "synthetic-retrieval-v1",
+  "corpus_version": "synthetic-learning-v1",
+  "items": [
+    {"item_id":"eval_en_01","question":"What order details should a buyer keep together?","language":"english","styles":["direct"],"expected_document_ids":["document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"]},
+    {"item_id":"eval_en_02","question":"How should conflicting delivery dates be recorded?","language":"english","styles":["direct"],"expected_chunk_ids":["chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135"]},
+    {"item_id":"eval_en_03","question":"My parcel tracking says two different arrival days; which one do I delete?","language":"english","styles":["paraphrased","merchant_vocabulary"],"expected_chunk_ids":["chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135"]},
+    {"item_id":"eval_en_04","question":"Which parts of a refund chat should remain separate facts?","language":"english","styles":["direct"],"expected_chunk_ids":["chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c"]},
+    {"item_id":"eval_en_05","question":"The seller left me on read after I asked for my money back. What should I preserve?","language":"english","styles":["paraphrased","merchant_vocabulary"],"expected_document_ids":["document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d"]},
+    {"item_id":"eval_en_06","question":"Can a retrieval date replace an unknown effective date?","language":"english","styles":["direct"],"expected_chunk_ids":["chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a"]},
+    {"item_id":"eval_en_07","question":"What is the warranty period for a refrigerator?","language":"english","styles":["unanswerable"],"expected_document_ids":[],"expected_chunk_ids":[]},
+    {"item_id":"eval_en_08","question":"Which tribunal filing fee must I pay?","language":"english","styles":["unanswerable","paraphrased"],"expected_document_ids":[],"expected_chunk_ids":[]},
+    {"item_id":"eval_bm_01","question":"Apakah butiran pesanan yang perlu disimpan bersama?","language":"bahasa_melayu","styles":["direct"],"expected_document_ids":["document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"]},
+    {"item_id":"eval_bm_02","question":"Bagaimana merekod dua tarikh penghantaran yang bercanggah?","language":"bahasa_melayu","styles":["direct"],"expected_chunk_ids":["chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135"]},
+    {"item_id":"eval_bm_03","question":"Tracking barang tunjuk tarikh sampai berbeza, patut buang mesej mana?","language":"bahasa_melayu","styles":["paraphrased","merchant_vocabulary"],"expected_chunk_ids":["chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135"]},
+    {"item_id":"eval_bm_04","question":"Apakah fakta perbualan bayaran balik yang perlu diasingkan?","language":"bahasa_melayu","styles":["direct"],"expected_chunk_ids":["chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c"]},
+    {"item_id":"eval_bm_05","question":"Seller senyap selepas saya minta duit balik; maklumat apa perlu disimpan?","language":"bahasa_melayu","styles":["paraphrased","merchant_vocabulary"],"expected_document_ids":["document_v1_75b15b92277312eceb29e853170b3cbf3ffd455754c0f4904e9cf61b897cd07d"]},
+    {"item_id":"eval_bm_06","question":"Bolehkah tarikh muat turun menggantikan tarikh kuat kuasa yang tidak diketahui?","language":"bahasa_melayu","styles":["paraphrased"],"expected_chunk_ids":["chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a"]},
+    {"item_id":"eval_bm_07","question":"Berapa lama tempoh waranti peti sejuk?","language":"bahasa_melayu","styles":["unanswerable"],"expected_document_ids":[],"expected_chunk_ids":[]},
+    {"item_id":"eval_bm_08","question":"Berapakah fi pemfailan tribunal?","language":"bahasa_melayu","styles":["unanswerable"],"expected_document_ids":[],"expected_chunk_ids":[]},
+    {"item_id":"eval_mix_01","question":"Order reference dan payment summary perlu simpan together ke?","language":"mixed_bm_english","styles":["direct","merchant_vocabulary"],"expected_chunk_ids":["chunk_v1_6973978c28db93d17f04de4360100798530674655b260e195db577746b9ca2e6"]},
+    {"item_id":"eval_mix_02","question":"Delivery status dalam dua chat conflict, macam mana nak record?","language":"mixed_bm_english","styles":["paraphrased","merchant_vocabulary"],"expected_chunk_ids":["chunk_v1_17266b4427b12a2613b8eb3944752a1e9c85eacf46d3771dc8e53b9fd6189135"]},
+    {"item_id":"eval_mix_03","question":"Parcel tak sampai dan tracking dates lain-lain; which message should stay?","language":"mixed_bm_english","styles":["paraphrased","merchant_vocabulary"],"expected_document_ids":["document_v1_35ed496ca362e029f3c95693c3057f2ab13156197f712dee69e13248d5d25405"]},
+    {"item_id":"eval_mix_04","question":"Refund request date dengan merchant response kena separate facts?","language":"mixed_bm_english","styles":["direct","merchant_vocabulary"],"expected_chunk_ids":["chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c"]},
+    {"item_id":"eval_mix_05","question":"Shop kata refund processing tapi mesej tak lengkap; boleh infer from tone?","language":"mixed_bm_english","styles":["paraphrased","merchant_vocabulary"],"expected_chunk_ids":["chunk_v1_a84c05f2b4b45e9465d7e0e60d1aeca85f3b96a9656365d0bd5abd853d8c161c"]},
+    {"item_id":"eval_mix_06","question":"Snapshot retrieval date boleh jadi effective date kalau unknown?","language":"mixed_bm_english","styles":["paraphrased"],"expected_chunk_ids":["chunk_v1_2c8e58e54a1415f4f7272ce1d69af7fbdf7ff70d5ef0227c8dd45c7e5fa5092a"]},
+    {"item_id":"eval_mix_07","question":"Airline cancel flight, berapa compensation?","language":"mixed_bm_english","styles":["unanswerable","merchant_vocabulary"],"expected_document_ids":[],"expected_chunk_ids":[]},
+    {"item_id":"eval_mix_08","question":"Credit card chargeback deadline berapa hari?","language":"mixed_bm_english","styles":["unanswerable","merchant_vocabulary"],"expected_document_ids":[],"expected_chunk_ids":[]}
+  ]
+}

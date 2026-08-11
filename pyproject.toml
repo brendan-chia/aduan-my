@@ -1,0 +1,64 @@
+[project]
+name = "aduanmy"
+version = "0.1.0"
+description = "Learning-focused domain models for synthetic Malaysian consumer disputes"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+dependencies = [
+    "fastembed>=0.7,<1",
+    "google-genai>=1.30,<2",
+    "httpx>=0.28,<1",
+    "langgraph>=1.2,<2",
+    "langgraph-checkpoint-sqlite>=3.1,<4",
+    "pydantic>=2.11,<3",
+    "pypdf>=5.4,<6",
+    "qdrant-client>=1.14,<2",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.15,<2",
+    "pytest>=8.3,<9",
+    "ruff>=0.11,<1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aduan_my"]
+
+[project.scripts]
+aduanmy = "aduan_my.main_cli:main"
+aduanmy-ingest = "aduan_my.cli:main"
+aduanmy-index = "aduan_my.index_cli:main"
+aduanmy-query = "aduan_my.query_cli:main"
+
+[tool.pytest.ini_options]
+addopts = "--strict-config --strict-markers --basetemp=.pytest-tmp -p no:langsmith_plugin -m 'not integration'"
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "integration: opt-in tests that may use network services or model downloads",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src", "tests"]
+plugins = ["pydantic.mypy"]
+warn_unreachable = true

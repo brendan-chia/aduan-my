@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "corpus_version": "synthetic-learning-v1",
+  "sources": [
+    {
+      "source_key": "synthetic_purchase_records",
+      "relative_path": "documents/synthetic_purchase_records.md",
+      "source_title": "Synthetic Purchase Record Guidance",
+      "official_url": "https://synthetic.example.gov.my/guidance/purchase-records",
+      "jurisdiction": "Malaysia",
+      "document_type": "educational_guidance",
+      "effective_date": "2026-01-15",
+      "retrieval_date": "2026-07-31",
+      "source_version": "fixture-v1"
+    },
+    {
+      "source_key": "synthetic_refund_notes",
+      "relative_path": "documents/synthetic_refund_notes.txt",
+      "source_title": "Synthetic Refund Communication Notes",
+      "official_url": "https://synthetic.example.gov.my/guidance/refund-notes",
+      "jurisdiction": "Malaysia",
+      "document_type": "educational_guidance",
+      "effective_date": null,
+      "retrieval_date": "2026-07-31",
+      "source_version": "fixture-v1"
+    }
+  ]
+}

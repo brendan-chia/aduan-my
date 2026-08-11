@@ -1,0 +1,16 @@
+REFUND COMMUNICATION
+
+This synthetic fixture describes a fictional refund conversation. Preserve the date of the invented
+refund request, the requested resolution, and the fictional merchant response as separate facts.
+Missing statements remain missing and are not inferred from tone or sequence.
+
+TRACEABILITY
+
+Each passage should retain its synthetic title, source URL, jurisdiction, dates, and stable identity.
+The retrieval date records when the maintained snapshot was obtained. It must never be substituted
+for an unknown effective date.
+
+LIMITATION
+
+This invented text is provided only for software tests and learning demonstrations. It is not copied
+from government material and does not describe legal rights or predict any outcome.

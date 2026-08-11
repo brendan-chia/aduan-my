@@ -1,0 +1,308 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1960" height="2200" viewBox="0 0 1960 2200" role="img" aria-labelledby="title description">
+  <title id="title">AduanMY safe RAG workflow</title>
+  <desc id="description">Corrected workflow from synthetic evidence upload through extraction, confirmation, evidence assessment, official guidance retrieval, cited drafting, validation, human approval, and a manual-use-only case package, with its explicit LangGraph node and routing flow.</desc>
+
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="1" stop-color="#172033"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#020617" flood-opacity="0.38"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8"/>
+    </marker>
+    <style>
+      .heading { font: 700 42px Inter, Segoe UI, Arial, sans-serif; fill: #f8fafc; }
+      .subheading { font: 400 19px Inter, Segoe UI, Arial, sans-serif; fill: #94a3b8; }
+      .section { font: 700 16px Inter, Segoe UI, Arial, sans-serif; fill: #38bdf8; letter-spacing: 2.5px; }
+      .box { fill: #1e293b; stroke: #64748b; stroke-width: 2; rx: 14; filter: url(#shadow); }
+      .human { fill: #172554; stroke: #60a5fa; stroke-width: 2.5; rx: 14; filter: url(#shadow); }
+      .rag { fill: #12332d; stroke: #34d399; stroke-width: 2.5; rx: 14; filter: url(#shadow); }
+      .terminal { fill: #2b2040; stroke: #a78bfa; stroke-width: 2.5; rx: 14; filter: url(#shadow); }
+      .warning { fill: #3a2518; stroke: #fb923c; stroke-width: 2.5; rx: 14; filter: url(#shadow); }
+      .decision { fill: #20293a; stroke: #fbbf24; stroke-width: 2.5; filter: url(#shadow); }
+      .label { font: 600 20px Inter, Segoe UI, Arial, sans-serif; fill: #f8fafc; text-anchor: middle; }
+      .small { font: 400 16px Inter, Segoe UI, Arial, sans-serif; fill: #cbd5e1; text-anchor: middle; }
+      .edge { fill: none; stroke: #94a3b8; stroke-width: 3; marker-end: url(#arrow); }
+      .edge-accent { fill: none; stroke: #38bdf8; stroke-width: 3.5; marker-end: url(#arrowAccent); }
+      .edge-dashed { fill: none; stroke: #fb923c; stroke-width: 2.5; stroke-dasharray: 10 8; marker-end: url(#arrow); }
+      .route { font: 700 16px Inter, Segoe UI, Arial, sans-serif; fill: #e2e8f0; paint-order: stroke; stroke: #111827; stroke-width: 5; stroke-linejoin: round; }
+      .note { font: 500 16px Inter, Segoe UI, Arial, sans-serif; fill: #fbbf24; }
+      .lg-box { fill: #172033; stroke: #64748b; stroke-width: 1.8; rx: 10; }
+      .lg-service { fill: #12332d; stroke: #34d399; stroke-width: 1.8; rx: 10; }
+      .lg-interrupt { fill: #172554; stroke: #60a5fa; stroke-width: 2.2; rx: 10; }
+      .lg-route { fill: #312a1c; stroke: #fbbf24; stroke-width: 2; }
+      .lg-terminal { fill: #2b2040; stroke: #a78bfa; stroke-width: 2; rx: 18; }
+      .lg-label { font: 600 15px Consolas, Cascadia Mono, monospace; fill: #f8fafc; text-anchor: middle; }
+      .lg-small { font: 500 13px Inter, Segoe UI, Arial, sans-serif; fill: #94a3b8; text-anchor: middle; }
+      .lg-edge { fill: none; stroke: #64748b; stroke-width: 2.2; marker-end: url(#arrow); }
+      .checkpoint { fill: #0f172a; stroke: #60a5fa; stroke-width: 1.5; rx: 8; }
+      .checkpoint-text { font: 600 12px Inter, Segoe UI, Arial, sans-serif; fill: #93c5fd; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect width="1960" height="2200" fill="url(#background)"/>
+  <circle cx="1270" cy="150" r="220" fill="#0ea5e9" opacity="0.06"/>
+  <circle cx="80" cy="1780" r="300" fill="#10b981" opacity="0.05"/>
+
+  <text x="700" y="70" class="heading" text-anchor="middle">AduanMY Safe RAG Workflow</text>
+  <text x="700" y="108" class="subheading" text-anchor="middle">Synthetic evidence · official guidance · deterministic routing · human approval</text>
+
+  <text x="700" y="155" class="section" text-anchor="middle">INTAKE &amp; EVIDENCE</text>
+
+  <rect x="475" y="180" width="450" height="82" class="human"/>
+  <text x="700" y="216" class="label">Upload synthetic evidence</text>
+  <text x="700" y="242" class="small">Receipt PDF, order details, conversations</text>
+
+  <path d="M700 262 L700 305" class="edge-accent"/>
+  <rect x="475" y="305" width="450" height="78" class="box"/>
+  <text x="700" y="338" class="label">Validate intake</text>
+  <text x="700" y="364" class="small">File limits, synthetic-data notice, dispute selection</text>
+
+  <path d="M700 383 L700 430" class="edge"/>
+  <polygon points="700,430 850,510 700,590 550,510" class="decision"/>
+  <text x="700" y="503" class="label">Supported dispute?</text>
+  <text x="700" y="529" class="small">Non-delivery or refused refund</text>
+
+  <path d="M550 510 L315 510" class="edge"/>
+  <text x="430" y="494" class="route">NO</text>
+  <rect x="40" y="468" width="275" height="84" class="warning"/>
+  <text x="177" y="502" class="label">Stop safely</text>
+  <text x="177" y="530" class="small">Explain the MVP boundary</text>
+
+  <path d="M700 590 L700 635" class="edge-accent"/>
+  <text x="718" y="616" class="route">YES</text>
+  <rect x="475" y="635" width="450" height="82" class="box"/>
+  <text x="700" y="669" class="label">Extract structured facts</text>
+  <text x="700" y="696" class="small">Validated schema; preserve malformed or missing values</text>
+
+  <path d="M700 717 L700 760" class="edge"/>
+  <rect x="475" y="760" width="450" height="82" class="human"/>
+  <text x="700" y="794" class="label">User confirms or corrects facts</text>
+  <text x="700" y="821" class="small">Human interrupt · extracted facts are not automatically trusted</text>
+
+  <path d="M700 842 L700 885" class="edge"/>
+  <rect x="475" y="885" width="450" height="82" class="box"/>
+  <text x="700" y="919" class="label">Build evidence relationships</text>
+  <text x="700" y="946" class="small">NetworkX inside the service; serialize only nodes and edges</text>
+
+  <path d="M700 967 L700 1010" class="edge"/>
+  <polygon points="700,1010 850,1090 700,1170 550,1090" class="decision"/>
+  <text x="700" y="1083" class="label">Minimum evidence</text>
+  <text x="700" y="1109" class="label">sufficient?</text>
+
+  <path d="M550 1090 L340 1090" class="edge"/>
+  <text x="432" y="1074" class="route">NO</text>
+  <rect x="40" y="1047" width="300" height="86" class="human"/>
+  <text x="190" y="1080" class="label">Request missing evidence</text>
+  <text x="190" y="1108" class="small">Show gaps; never invent facts</text>
+  <path d="M190 1047 C190 810 320 801 475 801" class="edge-dashed"/>
+  <text x="178" y="920" class="note">Bounded return to confirmation</text>
+
+  <rect x="40" y="1175" width="300" height="78" class="warning"/>
+  <text x="190" y="1207" class="label">End or continue with</text>
+  <text x="190" y="1234" class="small">explicit placeholders</text>
+  <path d="M190 1133 L190 1175" class="edge-dashed"/>
+  <text x="205" y="1163" class="route">LIMIT</text>
+
+  <path d="M700 1170 L700 1230" class="edge-accent"/>
+  <text x="718" y="1204" class="route">YES</text>
+
+  <text x="700" y="1284" class="section" text-anchor="middle">RETRIEVAL &amp; GROUNDING</text>
+
+  <rect x="475" y="1310" width="450" height="82" class="rag"/>
+  <text x="700" y="1344" class="label">Retrieve official guidance</text>
+  <text x="700" y="1371" class="small">Allowlisted sources · Qdrant Local · bounded top-k</text>
+
+  <path d="M700 1392 L700 1435" class="edge"/>
+  <rect x="475" y="1435" width="450" height="82" class="rag"/>
+  <text x="700" y="1469" class="label">Validate retrieval</text>
+  <text x="700" y="1496" class="small">Relevance, authority, dates and required source metadata</text>
+
+  <path d="M700 1517 L700 1560" class="edge"/>
+  <polygon points="700,1560 850,1640 700,1720 550,1640" class="decision"/>
+  <text x="700" y="1633" class="label">Guidance sufficient</text>
+  <text x="700" y="1659" class="label">and traceable?</text>
+
+  <path d="M850 1640 L1060 1640" class="edge"/>
+  <text x="945" y="1624" class="route">NO</text>
+  <rect x="1060" y="1597" width="300" height="86" class="warning"/>
+  <text x="1210" y="1630" class="label">Abstain</text>
+  <text x="1210" y="1658" class="small">Explain missing or uncertain support</text>
+
+  <path d="M700 1720 L700 1765" class="edge-accent"/>
+  <text x="718" y="1748" class="route">YES</text>
+  <rect x="475" y="1765" width="450" height="82" class="rag"/>
+  <text x="700" y="1798" class="label">Identify cited procedural options</text>
+  <text x="700" y="1826" class="small">Present supported options—not an automated “best route”</text>
+
+  <path d="M700 1847 L700 1890" class="edge"/>
+  <rect x="475" y="1890" width="450" height="82" class="box"/>
+  <text x="700" y="1924" class="label">Draft structured complaint</text>
+  <text x="700" y="1951" class="small">Confirmed facts, placeholders and retrieved chunk IDs only</text>
+
+  <path d="M700 1972 L700 2015" class="edge"/>
+  <rect x="475" y="2015" width="450" height="82" class="rag"/>
+  <text x="700" y="2049" class="label">Validate schema and citations</text>
+  <text x="700" y="2076" class="small">Unsupported claims → bounded revision or abstention</text>
+
+  <path d="M475 2056 C390 2056 390 1931 475 1931" class="edge-dashed"/>
+  <text x="330" y="1998" class="note">Failed: bounded revision</text>
+
+  <path d="M925 2056 L1015 2056" class="edge-accent"/>
+  <text x="954" y="2039" class="route">PASSED</text>
+  <rect x="1015" y="1999" width="345" height="114" class="human"/>
+  <text x="1187" y="2035" class="label">User reviews draft</text>
+  <text x="1187" y="2063" class="small">Approve, reject, or request</text>
+  <text x="1187" y="2087" class="small">a bounded revision</text>
+
+  <path d="M1187 2113 L1187 2150 L930 2150" class="edge-accent"/>
+  <rect x="470" y="2130" width="460" height="58" class="terminal"/>
+  <text x="700" y="2166" class="label">Manual-use case package · NEVER SUBMITTED</text>
+
+  <rect x="40" y="1330" width="315" height="180" fill="#111827" stroke="#334155" stroke-width="2" rx="14"/>
+  <text x="70" y="1368" class="section">LEGEND</text>
+  <rect x="70" y="1390" width="30" height="22" class="human"/>
+  <text x="115" y="1407" class="subheading">Human interaction / interrupt</text>
+  <rect x="70" y="1427" width="30" height="22" class="rag"/>
+  <text x="115" y="1444" class="subheading">Retrieval or grounding control</text>
+  <rect x="70" y="1464" width="30" height="22" class="warning"/>
+  <text x="115" y="1481" class="subheading">Safe stop or abstention</text>
+
+  <!-- LangGraph execution map -->
+  <line x1="1400" y1="40" x2="1400" y2="2160" stroke="#334155" stroke-width="2"/>
+  <rect x="1430" y="40" width="500" height="2120" fill="#0b1220" fill-opacity="0.62" stroke="#334155" stroke-width="2" rx="22"/>
+  <text x="1680" y="84" class="heading" text-anchor="middle" style="font-size:30px">LangGraph Execution Flow</text>
+  <text x="1680" y="116" class="subheading" text-anchor="middle" style="font-size:16px">Thin nodes · pure routes · JSON state · bounded loops</text>
+
+  <rect x="1605" y="145" width="150" height="44" class="lg-terminal"/>
+  <text x="1680" y="173" class="lg-label">START</text>
+  <path d="M1680 189 L1680 216" class="lg-edge"/>
+
+  <rect x="1495" y="216" width="370" height="50" class="lg-box"/>
+  <text x="1680" y="247" class="lg-label">validate_intake</text>
+  <path d="M1680 266 L1680 293" class="lg-edge"/>
+
+  <polygon points="1680,293 1825,338 1680,383 1535,338" class="lg-route"/>
+  <text x="1680" y="334" class="lg-label">route_supported_dispute</text>
+  <text x="1680" y="354" class="lg-small">deterministic</text>
+  <path d="M1825 338 L1878 338" class="lg-edge"/>
+  <text x="1841" y="326" class="route" style="font-size:12px">NO</text>
+  <rect x="1878" y="312" width="42" height="52" class="lg-terminal"/>
+  <text x="1899" y="334" class="lg-label" style="font-size:11px">END</text>
+  <text x="1899" y="350" class="lg-small" style="font-size:10px">unsupported</text>
+  <path d="M1680 383 L1680 410" class="lg-edge"/>
+  <text x="1693" y="401" class="route" style="font-size:12px">YES</text>
+
+  <rect x="1495" y="410" width="370" height="50" class="lg-service"/>
+  <text x="1680" y="441" class="lg-label">extract_evidence</text>
+  <path d="M1680 460 L1680 487" class="lg-edge"/>
+
+  <rect x="1495" y="487" width="370" height="58" class="lg-interrupt"/>
+  <text x="1680" y="513" class="lg-label">await_evidence_confirmation</text>
+  <text x="1680" y="533" class="lg-small">interrupt / resume</text>
+  <rect x="1772" y="551" width="148" height="28" class="checkpoint"/>
+  <text x="1846" y="570" class="checkpoint-text">SQLite checkpoint</text>
+  <path d="M1680 545 L1680 586" class="lg-edge"/>
+
+  <rect x="1495" y="586" width="370" height="50" class="lg-service"/>
+  <text x="1680" y="617" class="lg-label">build_evidence_relationships</text>
+  <path d="M1680 636 L1680 663" class="lg-edge"/>
+
+  <rect x="1495" y="663" width="370" height="50" class="lg-service"/>
+  <text x="1680" y="694" class="lg-label">assess_completeness</text>
+  <path d="M1680 713 L1680 740" class="lg-edge"/>
+
+  <polygon points="1680,740 1825,785 1680,830 1535,785" class="lg-route"/>
+  <text x="1680" y="781" class="lg-label">route_after_completeness</text>
+  <text x="1680" y="801" class="lg-small">missing / sufficient</text>
+  <rect x="1438" y="810" width="194" height="48" class="lg-interrupt"/>
+  <text x="1535" y="831" class="lg-label" style="font-size:12px">request_missing_evidence</text>
+  <text x="1535" y="848" class="lg-small" style="font-size:11px">bounded confirmation loop</text>
+  <path d="M1535 785 L1535 810" class="lg-edge"/>
+  <path d="M1438 834 L1420 834 L1420 516 L1495 516" class="lg-edge"/>
+  <path d="M1680 830 L1680 872" class="lg-edge"/>
+
+  <rect x="1495" y="872" width="370" height="50" class="lg-service"/>
+  <text x="1680" y="903" class="lg-label">retrieve_guidance</text>
+  <path d="M1680 922 L1680 949" class="lg-edge"/>
+
+  <rect x="1495" y="949" width="370" height="50" class="lg-service"/>
+  <text x="1680" y="980" class="lg-label">validate_retrieval</text>
+  <path d="M1680 999 L1680 1026" class="lg-edge"/>
+
+  <polygon points="1680,1026 1815,1071 1680,1116 1545,1071" class="lg-route"/>
+  <text x="1680" y="1067" class="lg-label">route_after_retrieval</text>
+  <text x="1680" y="1087" class="lg-small">continue / abstain</text>
+  <path d="M1815 1071 L1872 1071" class="lg-edge"/>
+  <rect x="1872" y="1045" width="48" height="52" class="lg-terminal"/>
+  <text x="1896" y="1067" class="lg-label" style="font-size:10px">END</text>
+  <text x="1896" y="1083" class="lg-small" style="font-size:9px">abstain</text>
+  <path d="M1680 1116 L1680 1143" class="lg-edge"/>
+
+  <rect x="1495" y="1143" width="370" height="50" class="lg-service"/>
+  <text x="1680" y="1174" class="lg-label">identify_procedural_options</text>
+  <path d="M1680 1193 L1680 1220" class="lg-edge"/>
+
+  <rect x="1495" y="1220" width="370" height="50" class="lg-service"/>
+  <text x="1680" y="1251" class="lg-label">draft_complaint</text>
+  <path d="M1680 1270 L1680 1297" class="lg-edge"/>
+
+  <rect x="1495" y="1297" width="370" height="50" class="lg-box"/>
+  <text x="1680" y="1328" class="lg-label">validate_draft_schema</text>
+  <path d="M1680 1347 L1680 1374" class="lg-edge"/>
+
+  <rect x="1495" y="1374" width="370" height="50" class="lg-service"/>
+  <text x="1680" y="1405" class="lg-label">validate_citations</text>
+  <path d="M1680 1424 L1680 1451" class="lg-edge"/>
+
+  <polygon points="1680,1451 1830,1496 1680,1541 1530,1496" class="lg-route"/>
+  <text x="1680" y="1492" class="lg-label">route_after_validation</text>
+  <text x="1680" y="1512" class="lg-small">pass / revise / abstain</text>
+  <path d="M1530 1496 L1460 1496 L1460 1245 L1495 1245" class="lg-edge"/>
+  <text x="1447" y="1370" class="note" transform="rotate(-90 1447 1370)" style="font-size:12px">bounded revision</text>
+  <path d="M1830 1496 L1872 1496" class="lg-edge"/>
+  <rect x="1872" y="1470" width="48" height="52" class="lg-terminal"/>
+  <text x="1896" y="1492" class="lg-label" style="font-size:10px">END</text>
+  <text x="1896" y="1508" class="lg-small" style="font-size:9px">abstain</text>
+  <path d="M1680 1541 L1680 1568" class="lg-edge"/>
+
+  <rect x="1495" y="1568" width="370" height="58" class="lg-interrupt"/>
+  <text x="1680" y="1594" class="lg-label">await_draft_approval</text>
+  <text x="1680" y="1614" class="lg-small">interrupt / resume</text>
+  <rect x="1772" y="1632" width="148" height="28" class="checkpoint"/>
+  <text x="1846" y="1651" class="checkpoint-text">SQLite checkpoint</text>
+  <path d="M1680 1626 L1680 1667" class="lg-edge"/>
+
+  <rect x="1495" y="1667" width="370" height="50" class="lg-box"/>
+  <text x="1680" y="1698" class="lg-label">record_review_decision</text>
+  <path d="M1680 1717 L1680 1744" class="lg-edge"/>
+
+  <polygon points="1680,1744 1820,1789 1680,1834 1540,1789" class="lg-route"/>
+  <text x="1680" y="1785" class="lg-label">route_after_review</text>
+  <text x="1680" y="1805" class="lg-small">approve / reject / revise</text>
+  <path d="M1540 1789 L1460 1789 L1460 1245 L1495 1245" class="lg-edge"/>
+  <path d="M1820 1789 L1872 1789" class="lg-edge"/>
+  <rect x="1872" y="1763" width="48" height="52" class="lg-terminal"/>
+  <text x="1896" y="1785" class="lg-label" style="font-size:10px">END</text>
+  <text x="1896" y="1801" class="lg-small" style="font-size:9px">rejected</text>
+  <path d="M1680 1834 L1680 1861" class="lg-edge"/>
+
+  <rect x="1495" y="1861" width="370" height="58" class="lg-box"/>
+  <text x="1680" y="1887" class="lg-label">prepare_case_package</text>
+  <text x="1680" y="1907" class="lg-small">manual use only; no submission capability</text>
+  <path d="M1680 1919 L1680 1946" class="lg-edge"/>
+
+  <rect x="1605" y="1946" width="150" height="44" class="lg-terminal"/>
+  <text x="1680" y="1974" class="lg-label">END</text>
+
+  <rect x="1480" y="2040" width="400" height="82" fill="#111827" stroke="#334155" stroke-width="1.5" rx="12"/>
+  <text x="1680" y="2067" class="lg-small">State stores only validated JSON-compatible values.</text>
+  <text x="1680" y="2090" class="lg-small">Nodes call application services; routes have no side effects.</text>
+  <text x="1680" y="2113" class="lg-small">There is intentionally no submit_complaint node.</text>
+</svg>

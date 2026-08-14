@@ -7,6 +7,7 @@ import json
 import sys
 from collections.abc import Sequence
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from aduan_my.adapters.checkpointing.sqlite import (
     inspect_thread_checkpoints,
@@ -18,6 +19,7 @@ from aduan_my.adapters.evaluation_files import (
     write_evaluation_reports,
 )
 from aduan_my.adapters.ingestion.chunk_file import load_chunks_jsonl
+from aduan_my.adapters.llm.fake import DeterministicFakeLanguageModel
 from aduan_my.adapters.retrieval import (
     BM25LexicalIndex,
     FastEmbedAdapter,
@@ -31,6 +33,10 @@ from aduan_my.application.evaluate_retrieval import evaluate_retrieval
 from aduan_my.application.hybrid_retrieval import HybridRetriever
 from aduan_my.application.index_guidance import index_guidance_chunks
 from aduan_my.config import load_config
+from aduan_my.demo_scenarios import (
+    SyntheticScenarioRetriever,
+    all_synthetic_scenarios,
+)
 from aduan_my.domain.retrieval import HybridRetrievalConfig, RetrievalFilters
 from aduan_my.exceptions import AduanMYError
 from aduan_my.index_cli import (
@@ -38,12 +44,20 @@ from aduan_my.index_cli import (
     DEFAULT_MODEL_CACHE_PATH,
     DEFAULT_STORAGE_PATH,
 )
+from aduan_my.workflow.graph import build_dispute_workflow
+from aduan_my.workflow.path_coverage import (
+    build_graph_path_coverage,
+    write_graph_path_coverage,
+)
+from aduan_my.workflow.runtime import resume_workflow, start_workflow
 
 DEFAULT_CHUNKS_PATH = Path("var/retrieval/chunks.jsonl")
 DEFAULT_DATASET_PATH = Path("data/evaluation/retrieval_questions.json")
 DEFAULT_THRESHOLDS_PATH = Path("data/evaluation/retrieval_thresholds.json")
 DEFAULT_JSON_REPORT_PATH = Path("reports/retrieval_evaluation.json")
 DEFAULT_MARKDOWN_REPORT_PATH = Path("reports/retrieval_evaluation.md")
+DEFAULT_GRAPH_JSON_REPORT_PATH = Path("reports/graph_path_coverage.json")
+DEFAULT_GRAPH_MARKDOWN_REPORT_PATH = Path("reports/graph_path_coverage.md")
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -74,6 +88,18 @@ def _parser() -> argparse.ArgumentParser:
     )
     inspect.add_argument("--thread-id", required=True)
     inspect.add_argument("--limit", type=int, default=20)
+    commands.add_parser(
+        "demo",
+        help="run the three clean-start synthetic scenarios with fake adapters",
+    )
+    coverage = commands.add_parser(
+        "graph-coverage",
+        help="write deterministic compiled-graph route coverage reports",
+    )
+    coverage.add_argument("--json-report", type=Path, default=DEFAULT_GRAPH_JSON_REPORT_PATH)
+    coverage.add_argument(
+        "--markdown-report", type=Path, default=DEFAULT_GRAPH_MARKDOWN_REPORT_PATH
+    )
     return parser
 
 
@@ -85,6 +111,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _evaluate(arguments)
     if arguments.command == "inspect-checkpoints":
         return _inspect_checkpoints(arguments)
+    if arguments.command == "demo":
+        return _demo()
+    if arguments.command == "graph-coverage":
+        return _graph_coverage(arguments)
     raise AssertionError("argparse accepted an unknown command")
 
 
@@ -157,3 +187,95 @@ def _inspect_checkpoints(arguments: argparse.Namespace) -> int:
         return 2
     print(json.dumps(checkpoints, ensure_ascii=False, indent=2))
     return 0
+
+
+def _demo() -> int:
+    """Run a fresh fake-only demonstration without retaining a checkpoint file."""
+
+    final_outcomes: list[tuple[str, str, str]] = []
+    with TemporaryDirectory(prefix="aduanmy-demo-") as temporary_directory:
+        checkpoint_path = Path(temporary_directory) / "demo.sqlite3"
+        with open_sqlite_checkpointer(checkpoint_path) as checkpointer:
+            graph = build_dispute_workflow(
+                retriever=SyntheticScenarioRetriever(),
+                language_model=DeterministicFakeLanguageModel(),
+                checkpointer=checkpointer,
+            )
+            for scenario in all_synthetic_scenarios():
+                thread_id = f"demo-{scenario.scenario_id}"
+                started = start_workflow(graph, scenario.initial_state(), thread_id=thread_id)
+                if started.state["outcome"] != scenario.expected_initial_outcome:
+                    raise RuntimeError(
+                        f"{scenario.scenario_id} started at {started.state['outcome']}"
+                    )
+                final = started
+                if scenario.scenario_id == "refused-refund-success":
+                    final = resume_workflow(
+                        graph,
+                        thread_id=thread_id,
+                        resume_payload={"decision": "approve"},
+                    )
+                elif scenario.scenario_id == "non-delivery-resume":
+                    final = resume_workflow(
+                        graph,
+                        thread_id=thread_id,
+                        resume_payload={
+                            "evidence": [
+                                {
+                                    "evidence_id": "synthetic-non-delivery-status-001",
+                                    "text": "Synthetic carrier status: not delivered.",
+                                }
+                            ],
+                            "confirmed_facts": [
+                                {
+                                    "name": "delivery_status",
+                                    "value": "not delivered",
+                                    "evidence_ids": ["synthetic-non-delivery-status-001"],
+                                }
+                            ],
+                        },
+                    )
+                    if final.state["outcome"] != "USER_APPROVAL_REQUIRED":
+                        raise RuntimeError(
+                            f"{scenario.scenario_id} did not reach approval: "
+                            f"{final.state['outcome']}"
+                        )
+                    final = resume_workflow(
+                        graph,
+                        thread_id=thread_id,
+                        resume_payload={"decision": "approve"},
+                    )
+                final_outcomes.append(
+                    (scenario.scenario_id, started.state["outcome"], final.state["outcome"])
+                )
+
+    for scenario_id, initial, final_outcome in final_outcomes:
+        print(f"PASS {scenario_id}: initial={initial}; final={final_outcome}")
+    print("PASS clean-start synthetic demo: fake model, temporary SQLite, no submission")
+    return 0
+
+
+def _graph_coverage(arguments: argparse.Namespace) -> int:
+    """Compile the graph with fake dependencies and write edge coverage artifacts."""
+
+    try:
+        with (
+            TemporaryDirectory(prefix="aduanmy-graph-coverage-") as temporary_directory,
+            open_sqlite_checkpointer(Path(temporary_directory) / "coverage.sqlite3") as saver,
+        ):
+            graph = build_dispute_workflow(
+                retriever=SyntheticScenarioRetriever(),
+                language_model=DeterministicFakeLanguageModel(),
+                checkpointer=saver,
+            )
+            report = build_graph_path_coverage(graph)
+        write_graph_path_coverage(
+            report,
+            json_path=arguments.json_report,
+            markdown_path=arguments.markdown_report,
+        )
+    except (AduanMYError, OSError, ValueError) as exc:
+        print(f"Graph coverage failed: {exc}", file=sys.stderr)
+        return 2
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0 if report["all_declared_edges_covered"] is True else 1

@@ -40,12 +40,12 @@ def apply_update(state: DisputeWorkflowState, update: WorkflowStateUpdate) -> Di
 def test_validate_case_node_returns_focused_update() -> None:
     update = validate_case_node(workflow_initial_state())
 
-    assert update == {
-        "validated": True,
-        "evidence_complete": True,
-        "missing_evidence_fields": [],
-        "events": [{"node": "validate_case", "status": "completed"}],
-    }
+    assert update["validated"] is True
+    assert update["evidence_complete"] is True
+    assert update["missing_evidence_fields"] == []
+    assert update["evidence_graph_summary"]["node_count"] == 2
+    assert update["evidence_graph_summary"]["edge_count"] == 2
+    assert update["events"] == [{"node": "validate_case", "status": "completed"}]
 
 
 def test_extract_facts_node_uses_fake_llm_and_returns_primitives() -> None:

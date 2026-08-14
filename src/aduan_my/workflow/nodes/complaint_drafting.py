@@ -35,6 +35,8 @@ def make_draft_complaint_node(language_model: LanguageModelPort) -> WorkflowNode
         except LanguageModelError:
             return {
                 "draft": None,
+                "verified_answer": None,
+                "rendered_text": None,
                 "abstention_reason": "generation_failure",
                 "events": [workflow_event("draft_complaint", "abstained")],
             }
@@ -42,6 +44,8 @@ def make_draft_complaint_node(language_model: LanguageModelPort) -> WorkflowNode
             "draft": model_to_json_object(draft),
             "citations_valid": None,
             "citation_failure_reason": None,
+            "verified_answer": None,
+            "rendered_text": None,
             "events": [workflow_event("draft_complaint", "completed")],
         }
 

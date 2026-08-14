@@ -6,18 +6,41 @@ from aduan_my.workflow.state import DisputeWorkflowState
 
 MAX_RETRIEVAL_ATTEMPTS = 2
 MAX_CITATION_ATTEMPTS = 2
+MAX_RESUME_ATTEMPTS = 2
 
-type EvidenceRoute = Literal["EVIDENCE_SUFFICIENT", "NEEDS_EVIDENCE"]
+type EvidenceRoute = Literal[
+    "EVIDENCE_SUFFICIENT",
+    "NEEDS_EVIDENCE",
+    "HUMAN_REVIEW_REQUIRED",
+    "UNSUPPORTED_DISPUTE",
+]
 type RetrievalRoute = Literal["RETRIEVAL_SUFFICIENT", "REWRITE_QUERY", "HUMAN_RESEARCH_REQUIRED"]
 type CitationRoute = Literal["REGENERATE_DRAFT", "HUMAN_REVIEW_REQUIRED", "USER_APPROVAL_REQUIRED"]
-type EvidenceResumeRoute = Literal["EVIDENCE_RECEIVED", "INVALID_EVIDENCE_RESUME"]
-type ApprovalRoute = Literal["PREPARE_COMPLAINT_PACKAGE", "USER_REJECTED", "INVALID_APPROVAL"]
+type EvidenceResumeRoute = Literal[
+    "EVIDENCE_RECEIVED",
+    "INVALID_EVIDENCE_RESUME",
+    "HUMAN_REVIEW_REQUIRED",
+]
+type ApprovalRoute = Literal[
+    "PREPARE_COMPLAINT_PACKAGE",
+    "USER_REJECTED",
+    "INVALID_APPROVAL",
+    "HUMAN_REVIEW_REQUIRED",
+]
 
 
 def route_after_evidence_completeness(state: DisputeWorkflowState) -> EvidenceRoute:
     """Continue only when deterministic evidence requirements are complete."""
 
-    return "EVIDENCE_SUFFICIENT" if state["evidence_complete"] else "NEEDS_EVIDENCE"
+    if state["outcome"] == "UNSUPPORTED_DISPUTE":
+        return "UNSUPPORTED_DISPUTE"
+    if state["outcome"] == "HUMAN_REVIEW_REQUIRED":
+        return "HUMAN_REVIEW_REQUIRED"
+    if state["evidence_complete"]:
+        return "EVIDENCE_SUFFICIENT"
+    if state["evidence_resume_valid"] and state["evidence_resume_attempts"] >= MAX_RESUME_ATTEMPTS:
+        return "HUMAN_REVIEW_REQUIRED"
+    return "NEEDS_EVIDENCE"
 
 
 def route_after_retrieval_sufficiency(state: DisputeWorkflowState) -> RetrievalRoute:
@@ -43,14 +66,20 @@ def route_after_citation_validation(state: DisputeWorkflowState) -> CitationRout
 def route_after_evidence_resume(state: DisputeWorkflowState) -> EvidenceResumeRoute:
     """Revalidate a case after valid evidence or re-prompt after invalid input."""
 
-    return "EVIDENCE_RECEIVED" if state["evidence_resume_valid"] else "INVALID_EVIDENCE_RESUME"
+    if state["evidence_resume_valid"]:
+        return "EVIDENCE_RECEIVED"
+    if state["evidence_resume_attempts"] < MAX_RESUME_ATTEMPTS:
+        return "INVALID_EVIDENCE_RESUME"
+    return "HUMAN_REVIEW_REQUIRED"
 
 
 def route_after_user_approval(state: DisputeWorkflowState) -> ApprovalRoute:
     """Package only explicit approval; rejection and invalid input remain safe."""
 
     if not state["approval_resume_valid"]:
-        return "INVALID_APPROVAL"
+        if state["approval_resume_attempts"] < MAX_RESUME_ATTEMPTS:
+            return "INVALID_APPROVAL"
+        return "HUMAN_REVIEW_REQUIRED"
     if state["approval_decision"] == "approve":
         return "PREPARE_COMPLAINT_PACKAGE"
     return "USER_REJECTED"

@@ -2,16 +2,23 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 from enum import StrEnum
 
-from pydantic import Field, model_validator
+from pydantic import Field, TypeAdapter, model_validator
 
 from aduan_my.application.language_model_schemas import (
     ConfirmedFact,
     EvidenceText,
     LanguageModelSchema,
 )
-from aduan_my.workflow.state import ConfirmedFactState, DisputeWorkflowState, EvidenceState
+from aduan_my.workflow.state import (
+    ConfirmedFactState,
+    DisputeWorkflowState,
+    EvidenceState,
+    JsonValue,
+)
 
 
 class ApprovalDecision(StrEnum):
@@ -26,6 +33,13 @@ class EvidenceResumePayload(LanguageModelSchema):
     confirmed_facts: tuple[ConfirmedFact, ...] = Field(default=(), max_length=50)
 
     @model_validator(mode="after")
+    def evidence_ids_are_unique(self) -> EvidenceResumePayload:
+        evidence_ids = tuple(item.evidence_id for item in self.evidence)
+        if len(evidence_ids) != len(set(evidence_ids)):
+            raise ValueError("resume evidence IDs must be unique")
+        return self
+
+    @model_validator(mode="after")
     def contains_an_update(self) -> EvidenceResumePayload:
         if not self.evidence and not self.confirmed_facts:
             raise ValueError("resume payload must contain evidence or confirmed facts")
@@ -36,6 +50,17 @@ class ApprovalResumePayload(LanguageModelSchema):
     """Explicit human decision at the final approval interrupt."""
 
     decision: ApprovalDecision
+
+
+_JSON_VALUE_ADAPTER: TypeAdapter[JsonValue] = TypeAdapter(JsonValue)
+
+
+def resume_payload_fingerprint(value: object) -> str:
+    """Return a stable, content-free identity for one JSON resume command."""
+
+    validated = _JSON_VALUE_ADAPTER.validate_python(value)
+    canonical = json.dumps(validated, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
 def merge_evidence_resume(

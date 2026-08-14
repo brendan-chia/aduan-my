@@ -6,13 +6,22 @@ The project is intentionally an educational assistant, not legal advice. It will
 
 ## Current status
 
-Steps 1 through 8 are implemented: the repository has a Python 3.12 `uv` project, an immutable
+Steps 1 through final hardening are implemented: the repository has a Python 3.12 `uv` project, an immutable
 framework-independent domain model, centralized environment configuration, and a deterministic
 official-source ingestion pipeline for UTF-8 text, Markdown, and text-based PDFs. It also has a
 completely local hybrid-retrieval baseline using FastEmbed, Qdrant Client Local Mode, BM25, and
-reciprocal-rank fusion. Structured Gemini generation sits behind an application-owned port, with
+reciprocal-rank fusion. Structured Ollama generation sits behind an application-owned port, with
 an offline deterministic fake as the default. A bounded corrective LangGraph workflow now
-orchestrates the existing services. Evidence-graph and UI frameworks remain uninstalled.
+orchestrates the existing services, while the NetworkX evidence graph builds stable, provenance-
+carrying relationships and returns only a JSON-safe summary to workflow state. Evidence-graph
+exports are local JSON; no graph database is used. A thin Streamlit delivery adapter now exposes
+the synthetic workflow, durable pauses, citations, contradiction graph, retrieval diagnostics,
+and a manual-use-only download.
+
+The hardening gate now includes three complete synthetic scenarios, fake-only end-to-end tests,
+adversarial boundary regressions, bounded/idempotent resume behavior, an opt-in real-provider smoke
+test, a retrieval evaluation report, and a 100%-covered compiled-graph route report. This remains
+a prototype and is not production-ready.
 
 The governing documents are:
 
@@ -21,10 +30,16 @@ The governing documents are:
 - [Decisions](docs/DECISIONS.md): accepted architecture decisions and the approved dependency register.
 - [Learning roadmap](docs/LEARNING_ROADMAP.md): staged implementation plan and learning outcomes.
 - [Contributor instructions](AGENTS.md): mandatory coding, testing, safety, and dependency rules.
+- [Demo script](docs/DEMO_SCRIPT.md): exact clean-start scenario and optional UI commands.
+- [Limitations](docs/LIMITATIONS.md): explicit product, model, privacy, and operations limits.
+- [Threat model](docs/THREAT_MODEL.md): assets, trust boundaries, mitigations, and residual risk.
+- [RAG evaluation](docs/RAG_EVALUATION.md): synthetic dataset, metrics, thresholds, and reproduction.
+- [LangGraph walkthrough](docs/LANGGRAPH_WALKTHROUGH.md): state, nodes, interrupts, and routes.
+- [Dependency review](docs/DEPENDENCY_REVIEW.md): purpose, licenses, cost status, and necessity.
 
 ## MVP at a glance
 
-The future workflow will:
+The offline workflow demonstrates:
 
 1. accept synthetic receipts, order details, and merchant conversations;
 2. validate and extract evidence without silently repairing it;
@@ -34,7 +49,7 @@ The future workflow will:
 6. draft only claims that can be supported with citations; and
 7. pause for explicit user review and approval, with no submission capability.
 
-Only two dispute types are in scope: e-commerce non-delivery and refused refunds. The MVP is a local Python 3.12 application using LangGraph OSS, SQLite checkpointing, Qdrant Local Mode, FastEmbed, Gemini behind an application-owned interface, and Streamlit.
+Only two dispute types are in scope: e-commerce non-delivery and refused refunds. The MVP is a local Python 3.12 application using LangGraph OSS, SQLite checkpointing, Qdrant Local Mode, FastEmbed, Ollama through its local OpenAI-compatible HTTP endpoint behind an application-owned interface, and Streamlit.
 
 ## Setup and developer workflow
 
@@ -51,13 +66,56 @@ The distribution is named `aduanmy`; Python imports use the architecture-mandate
 uv run pytest
 uv run ruff check .
 uv run ruff format --check .
-uv run mypy src
+uv run mypy src tests
+uv run aduanmy graph-coverage
+uv run aduanmy demo
 ```
 
 The stricter repository gate also checks typed test helpers with `uv run mypy src tests`.
 
-Tests use fakes by default. Gemini calls, network access, and embedding-model downloads are
-restricted to explicitly marked integration tests.
+Tests use fakes by default. Ollama calls, other network access, and embedding-model downloads
+are restricted to explicitly marked integration tests.
+
+The default fake-only clean-start demo is:
+
+```text
+uv run aduanmy demo
+```
+
+It runs the successful refused-refund case, the incomplete non-delivery resume case, and the
+contradictory case that stops for human review using a temporary SQLite file. It does not call a
+real model or submit anything. See [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
+
+Generate the graph route report with:
+
+```text
+uv run aduanmy graph-coverage
+```
+
+The command writes `reports/graph_path_coverage.json` and `reports/graph_path_coverage.md` and
+fails unless every declared compiled-graph edge has a valid witness.
+
+## Start the local Streamlit demonstration
+
+After `uv sync`, start the interface with:
+
+```text
+uv run streamlit run src/aduan_my/ui/streamlit_app.py
+```
+
+The default fake language model is offline. To complete the cited guidance path, prepare the
+local reviewed corpus and index first:
+
+```text
+uv run aduanmy-ingest --manifest data/source_manifest/sources.json --output var/retrieval/chunks.jsonl
+uv run aduanmy-index --chunks var/retrieval/chunks.jsonl
+```
+
+The interface can still start when the local index is absent and will explain that retrieval is
+unavailable. It accepts only text-based PDFs/TXT/MD/Markdown, rejects oversized or malformed
+evidence, and explicitly reports that scanned PDFs are outside the MVP. Streamlit reruns retain
+only the synthetic case/thread identifiers in session state; the durable workflow state remains
+in the configured SQLite checkpoint file. No screen contains a submission control.
 
 Application settings are loaded once with `aduan_my.load_config()` and passed explicitly. Supported
 variables are documented in `.env.example`. The application does not load that file itself; export
@@ -67,36 +125,34 @@ the values into the process environment or use it with your local environment ma
 
 `LanguageModelPort` exposes only four structured operations: fact extraction, retrieval-query
 rewriting, cited complaint drafting, and evidence-support grading. Every operation has an explicit
-Pydantic request and response. The default `fake` provider is deterministic and offline. Select
-Gemini only by setting `ADUANMY_LANGUAGE_MODEL_PROVIDER=gemini`; only then is `GEMINI_API_KEY`
-required. The model name, request timeout, and zero-or-one repair attempts are configured centrally
-through `.env.example`. One invalid response may be regenerated once; a second fails closed.
+Pydantic request and response. The default `fake` provider is deterministic and offline. Use local
+Ollama by setting `ADUANMY_LANGUAGE_MODEL_PROVIDER=ollama`, with
+`ADUANMY_OLLAMA_BASE_URL=http://127.0.0.1:11434/v1`,
+`ADUANMY_OLLAMA_MODEL=qwen2.5:1.5b`, and `ADUANMY_OLLAMA_API_KEY=ollama`. The model name,
+request timeout, and zero-or-one repair attempts are configured centrally through `.env.example`.
+One invalid response may be regenerated once; a second fails closed.
 
-Uploaded evidence and retrieved source passages are untrusted data. The Gemini adapter places them
-in a labeled JSON data envelope beneath application-controlled system rules, enables no tools, and
-does not grant routing or submission permissions. Logs contain event categories, task names,
-attempt counts, and sanitized provider codes—never evidence text, model output, or API keys.
+Uploaded evidence and retrieved source passages are untrusted data. The Ollama adapter places them
+in a labeled JSON data envelope beneath application-controlled system rules, requests JSON output,
+enables no tools, and does not grant routing or submission permissions. Logs contain event
+categories, task names, attempt counts, and sanitized provider codes—never evidence text, model
+output, or API keys.
 
-### Gemini quota and privacy limitations
+### Ollama local-model limitations
 
-Gemini API quota is service-side and can change by model, project, region, and usage tier. Limits
-may include requests per minute, input tokens per minute, and requests per day; exceeding any limit
-can return `429 RESOURCE_EXHAUSTED`. Inspect active limits in Google AI Studio rather than assuming
-a fixed free allowance. See Google's current
-[rate-limit documentation](https://ai.google.dev/gemini-api/docs/rate-limits).
+Ollama runs as a local service and does not require a remote model API account or hosted API key. The
+configured model must already be downloaded into the local Ollama installation, and response speed
+and quality depend on the available hardware and model size. The OpenAI-compatible endpoint is a
+local transport convenience; AduanMY does not use OpenAI-hosted inference.
 
-Google's terms state that content sent through unpaid Gemini services may be used to improve Google
-products and may be processed by human reviewers; they explicitly warn against submitting
-sensitive, confidential, or personal information. Paid-service data treatment differs, but it does
-not make this learning project production-privacy-ready. See the current
-[Gemini API terms](https://ai.google.dev/gemini-api/terms). AduanMY therefore permits synthetic data
-only regardless of billing tier. Do not send real receipts, names, addresses, order IDs, payment
-details, or conversations.
+Although inference is local, AduanMY still permits synthetic data only. Do not send real receipts,
+names, addresses, order IDs, payment details, or conversations. Local execution does not by itself
+provide a production privacy, retention, access-control, or security program.
 
-The credentialed smoke test is opt-in and may consume quota or incur cost:
+The local smoke test is opt-in and requires Ollama to be running with the configured model:
 
 ```text
-uv run pytest -m integration tests/integration/test_gemini_smoke.py
+uv run pytest -m integration tests/integration/test_ollama_smoke.py
 ```
 
 To add another provider, implement the four methods of `LanguageModelPort` using only the
@@ -174,6 +230,41 @@ Inspect content-free checkpoint metadata for a thread with:
 ```text
 uv run aduanmy inspect-checkpoints --thread-id THREAD_ID
 ```
+
+## After drafting: manual real-world path
+
+The draft is not a complaint submission. After `USER_APPROVAL_REQUIRED`, the user reviews the
+facts, corrects any remaining errors, chooses the requested resolution, and receives a manual-use
+package. The user—not AduanMY—decides whether and where to send it.
+
+The normal path is:
+
+1. Contact the seller or marketplace customer-support channel in writing and request delivery,
+   cancellation, or a refund. Keep the message, ticket number, and response.
+2. If the seller does not resolve the matter and the user wants financial redress, consider filing
+   a claim with the [Tribunal Tuntutan Pengguna Malaysia (TTPM)](https://ttpm.kpdn.gov.my/).
+   The official TTPM jurisdiction page currently states that qualifying personal or household
+   consumer claims are limited to RM50,000 and must accrue within three years; the user must verify
+   the current requirements before filing. TTPM may make awards such as a refund, replacement,
+   repair, or compensation. See [TTPM jurisdiction](https://ttpm.kpdn.gov.my/Bidang_Kuasa_Tribunal.html?lang=bm),
+   [filing procedure](https://ttpm.kpdn.gov.my/Prosedur_Pemfailan.html?lang=en), and
+   [possible awards](https://ttpm.kpdn.gov.my/Award_Tribunal.html?lang=en).
+3. If the user wants to report suspected trader misconduct or a consumer-law issue, they may
+   submit a complaint manually through [KPDN e-Aduan](https://eaduan.kpdn.gov.my/). KPDN e-Aduan
+   is a regulatory complaint channel; it is not a guaranteed refund or compensation forum.
+4. If the facts indicate an online financial scam or an unauthorised/induced transfer of money,
+   the user should contact the bank immediately, contact the [National Scam Response Centre
+   (NSRC)](https://nfcc.jpm.gov.my/index.php/en/about-nsrc) at 997, and make a police report.
+   This branch is for suspected fraud, not an ordinary late-delivery or refused-refund dispute.
+5. Claims outside TTPM's scope or amount limit are outside this MVP. AduanMY should explain the
+   limitation and suggest that the user obtain independent legal guidance rather than making a
+   legal conclusion.
+
+The manual-use package should contain the approved draft, chronology, requested resolution,
+order/receipt and payment evidence, listing and delivery evidence, refund requests and responses,
+missing-evidence warnings, and the resolved official citations. It must not contain a submit,
+send, contact, browser-automation, or government/merchant integration action. The project remains
+synthetic-data-only, so this path is demonstrated with synthetic fixtures rather than real cases.
 
 ## Ingesting reviewed source snapshots
 
@@ -256,3 +347,31 @@ Ordinary `uv run pytest` explicitly excludes integration tests and remains offli
 ## Data and safety
 
 Use synthetic data only. Do not upload or commit real names, addresses, phone numbers, order identifiers, payment details, receipts, or private conversations. Generated guidance must cite retrieved official sources or abstain. AduanMY does not determine legal rights, predict outcomes, or replace professional advice.
+
+## Uncompromising assessment
+
+Genuinely strong:
+
+- The workflow is explicit, bounded, and submission-free. Retrieval, citation resolution, approval,
+  and resume are visible state transitions rather than hidden agent behavior.
+- Evidence and retrieved documents remain untrusted data; structured schemas, stable chunk metadata,
+  deterministic citation checks, contradiction handling, and fake-driven tests are real safeguards.
+- The three synthetic scenarios, adversarial tests, 28-edge route report, and reproducible retrieval
+  report make the learning behavior inspectable and repeatable.
+
+Still prototype-grade:
+
+- The corpus is tiny and synthetic, the model evaluation is shallow, and retrieval scores do not
+  establish legal authority, currentness, applicability, or outcome quality.
+- There is no production privacy, authentication, authorization, retention/deletion, encryption,
+  abuse monitoring, malware scanning, concurrency, incident response, or independent security/legal
+  review program.
+- PDF support is text-only, model behavior can still be wrong, multilingual quality is not
+  guaranteed, and the freshness cutoff is an explicit policy—not proof that guidance is current.
+
+Before real Malaysian consumers could safely use a successor, it would need a reviewed and legally
+maintained official corpus, expert-designed dispute and citation evaluations, independent security
+and privacy testing, secure secrets and storage, identity/consent/access controls, robust file and
+model supply-chain controls, operational monitoring and incident response, clear human/legal review,
+and a separately authorized submission design with new threat modeling. None of those prerequisites
+is claimed here.

@@ -44,7 +44,7 @@ The roadmap is intentionally incremental. It does not authorize any excluded tec
 - Define the closed dispute taxonomy, evidence/provenance records, official chunk metadata, claims, drafts, and assessment results.
 - Encode required evidence separately for non-delivery and refused-refund cases.
 - Represent missing, malformed, ambiguous, contradictory, and confirmed information explicitly.
-- Test that no domain module imports LangGraph, Qdrant, Gemini, FastEmbed, or Streamlit.
+- Test that no domain module imports LangGraph, Qdrant, Ollama, FastEmbed, or Streamlit.
 
 **Learning check:** Given a synthetic contradictory order date, show why preserving the contradiction is safer than silently selecting one value.
 
@@ -85,6 +85,10 @@ The roadmap is intentionally incremental. It does not authorize any excluded tec
 
 **Goal:** Make evidence completeness and contradictions explainable as relationships without confusing this graph with retrieval or execution.
 
+**Status:** Implemented in `aduan_my.application.evidence_graph`. The service uses stable IDs,
+deterministic contradiction/timeline/rule checks, schema-validated LLM proposals, provenance on
+every edge, deterministic JSON export, and a JSON-safe workflow summary.
+
 **Work:**
 
 - Convert domain evidence to typed NetworkX nodes/edges within an application service.
@@ -95,7 +99,7 @@ The roadmap is intentionally incremental. It does not authorize any excluded tec
 
 **Exit evidence:** Unit tests show relationship construction, missing edges, contradictions, and repeatable serialization.
 
-## Phase 6 — Add structured Gemini generation behind a port
+## Phase 6 — Add structured Ollama generation behind a port
 
 **Goal:** Learn schema-constrained LLM use without coupling the application to the provider.
 
@@ -103,7 +107,7 @@ The roadmap is intentionally incremental. It does not authorize any excluded tec
 
 - Implement the `StructuredTextGenerator` protocol and deterministic fake first.
 - Define evidence-extraction and complaint-draft schemas with Pydantic.
-- Implement the `google-genai` adapter with explicit model configuration, timeouts, bounded attempts, and translated errors.
+- Implement the Ollama adapter with explicit endpoint/model configuration, timeouts, bounded attempts, and translated errors.
 - Delimit uploaded evidence and retrieved passages as untrusted data.
 - Keep real service calls in explicitly marked integration tests and document possible quota/cost.
 
@@ -162,7 +166,7 @@ The durable topology and restart trace are documented in `STEP9_WORKFLOW.md`.
 - Show limitations and require synthetic-data acknowledgement before intake.
 - Display evidence provenance/status, missing evidence, retrieved passages, citation details, and graph phase.
 - Support evidence confirmation and draft approve/reject/revise interrupts.
-- Keep Streamlit isolated from Qdrant and Gemini; invoke only the workflow-facing composition/facade.
+- Keep Streamlit isolated from Qdrant and Ollama; invoke only the workflow-facing composition/facade.
 - Specify local upload and checkpoint retention before handling files.
 
 **Learning check:** Demonstrate the same application service in a unit test without Streamlit and explain why this proves separation.
@@ -178,7 +182,7 @@ The durable topology and restart trace are documented in `STEP9_WORKFLOW.md`.
 - Create a versioned synthetic evaluation set covering retrieval, extraction, completeness, citations, abstention, and workflow routes.
 - Report retrieval hit rate at k and citation validity separately from prose quality.
 - Review logs/checkpoints for accidental content leakage.
-- Test unavailable Gemini, unavailable/corrupt index, unreadable PDF, stale/unknown source dates, and checkpoint resume failures.
+- Test unavailable Ollama, unavailable/corrupt index, unreadable PDF, stale/unknown source dates, and checkpoint resume failures.
 - Update README usage instructions and every deferred ADR that implementation resolved.
 
 **Learning check:** Write a short failure analysis separating retrieval failure, generation failure, evidence insufficiency, and workflow failure.

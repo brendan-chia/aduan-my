@@ -18,6 +18,13 @@ def needs_evidence_node(state: DisputeWorkflowState) -> WorkflowStateUpdate:
     return _outcome_update("NEEDS_EVIDENCE")
 
 
+def unsupported_dispute_node(state: DisputeWorkflowState) -> WorkflowStateUpdate:
+    """Stop outside the closed MVP dispute taxonomy without stretching the claim."""
+
+    del state
+    return _outcome_update("UNSUPPORTED_DISPUTE")
+
+
 def human_research_required_node(state: DisputeWorkflowState) -> WorkflowStateUpdate:
     """Stop after bounded retrieval cannot establish sufficient guidance."""
 

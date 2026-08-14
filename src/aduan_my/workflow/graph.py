@@ -20,6 +20,7 @@ from aduan_my.workflow.nodes.outcomes import (
     human_research_required_node,
     human_review_required_node,
     needs_evidence_node,
+    unsupported_dispute_node,
     user_approval_required_node,
     user_rejected_node,
 )
@@ -49,6 +50,7 @@ WORKFLOW_NODE_NAMES = (
     "draft_complaint",
     "validate_citations",
     "NEEDS_EVIDENCE",
+    "UNSUPPORTED_DISPUTE",
     "HUMAN_RESEARCH_REQUIRED",
     "HUMAN_REVIEW_REQUIRED",
     "USER_APPROVAL_REQUIRED",
@@ -98,6 +100,7 @@ def build_dispute_workflow(
     )
     builder.add_node("validate_citations", validate_citations_node)
     builder.add_node("NEEDS_EVIDENCE", needs_evidence_node)
+    builder.add_node("UNSUPPORTED_DISPUTE", unsupported_dispute_node)
     builder.add_node("HUMAN_RESEARCH_REQUIRED", human_research_required_node)
     builder.add_node("HUMAN_REVIEW_REQUIRED", human_review_required_node)
     builder.add_node("USER_APPROVAL_REQUIRED", user_approval_required_node)
@@ -113,6 +116,8 @@ def build_dispute_workflow(
         {
             "EVIDENCE_SUFFICIENT": "extract_facts",
             "NEEDS_EVIDENCE": "NEEDS_EVIDENCE",
+            "HUMAN_REVIEW_REQUIRED": "HUMAN_REVIEW_REQUIRED",
+            "UNSUPPORTED_DISPUTE": "UNSUPPORTED_DISPUTE",
         },
     )
     builder.add_edge("extract_facts", "retrieve_guidance")
@@ -143,6 +148,7 @@ def build_dispute_workflow(
         {
             "EVIDENCE_RECEIVED": "validate_case",
             "INVALID_EVIDENCE_RESUME": "await_missing_evidence",
+            "HUMAN_REVIEW_REQUIRED": "HUMAN_REVIEW_REQUIRED",
         },
     )
     builder.add_edge("HUMAN_RESEARCH_REQUIRED", END)
@@ -155,8 +161,10 @@ def build_dispute_workflow(
             "PREPARE_COMPLAINT_PACKAGE": "prepare_complaint_package",
             "USER_REJECTED": "USER_REJECTED",
             "INVALID_APPROVAL": "await_user_approval",
+            "HUMAN_REVIEW_REQUIRED": "HUMAN_REVIEW_REQUIRED",
         },
     )
+    builder.add_edge("UNSUPPORTED_DISPUTE", END)
     builder.add_edge("prepare_complaint_package", END)
     builder.add_edge("USER_REJECTED", END)
     return builder.compile(checkpointer=checkpointer, name="aduanmy_dispute_workflow")

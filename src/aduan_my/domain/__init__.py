@@ -9,7 +9,13 @@ from aduan_my.domain.enums import (
     EvidenceStatus,
     RouteType,
 )
-from aduan_my.domain.evidence import EvidenceItem, ExtractedClaim, TimelineEvent
+from aduan_my.domain.evidence import (
+    EvidenceItem,
+    ExtractedClaim,
+    MerchantStatement,
+    SourceRule,
+    TimelineEvent,
+)
 from aduan_my.domain.guidance import Citation, RetrievedChunk, RouteRecommendation, SourceDocument
 from aduan_my.domain.missing_evidence import MissingEvidenceItem
 from aduan_my.domain.official_sources import (
@@ -44,6 +50,7 @@ __all__ = [
     "IndexingReport",
     "IngestionResult",
     "IngestionStatus",
+    "MerchantStatement",
     "MissingEvidenceItem",
     "OfficialSourceChunk",
     "ParsedDocument",
@@ -56,5 +63,6 @@ __all__ = [
     "SourceDocument",
     "SourceManifest",
     "SourceManifestEntry",
+    "SourceRule",
     "TimelineEvent",
 ]

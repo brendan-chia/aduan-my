@@ -45,6 +45,13 @@ class ExtractDisputeFactsRequest(LanguageModelSchema):
     dispute_type: DisputeType
     evidence: tuple[EvidenceText, ...] = Field(min_length=1, max_length=50)
 
+    @model_validator(mode="after")
+    def evidence_ids_are_unique(self) -> ExtractDisputeFactsRequest:
+        evidence_ids = tuple(item.evidence_id for item in self.evidence)
+        if len(evidence_ids) != len(set(evidence_ids)):
+            raise ValueError("evidence IDs must be unique")
+        return self
+
 
 class ExtractedFact(LanguageModelSchema):
     name: FactName
@@ -68,6 +75,12 @@ class ConfirmedFact(LanguageModelSchema):
     name: FactName
     value: str = Field(min_length=1, max_length=2_000)
     evidence_ids: tuple[str, ...] = Field(min_length=1, max_length=20)
+
+    @model_validator(mode="after")
+    def evidence_ids_are_unique(self) -> ConfirmedFact:
+        if len(self.evidence_ids) != len(set(self.evidence_ids)):
+            raise ValueError("evidence_ids must be unique")
+        return self
 
 
 class RewriteRetrievalQueryRequest(LanguageModelSchema):

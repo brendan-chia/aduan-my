@@ -19,6 +19,7 @@ graph TD;
 	draft_complaint(draft_complaint)
 	validate_citations(validate_citations)
 	NEEDS_EVIDENCE(NEEDS_EVIDENCE)
+	UNSUPPORTED_DISPUTE(UNSUPPORTED_DISPUTE)
 	HUMAN_RESEARCH_REQUIRED(HUMAN_RESEARCH_REQUIRED)
 	HUMAN_REVIEW_REQUIRED(HUMAN_REVIEW_REQUIRED)
 	USER_APPROVAL_REQUIRED(USER_APPROVAL_REQUIRED)
@@ -30,7 +31,9 @@ graph TD;
 	NEEDS_EVIDENCE --> await_missing_evidence;
 	USER_APPROVAL_REQUIRED --> await_user_approval;
 	__start__ --> validate_case;
+	await_missing_evidence -.-> HUMAN_REVIEW_REQUIRED;
 	await_missing_evidence -. &nbsp;EVIDENCE_RECEIVED&nbsp; .-> validate_case;
+	await_user_approval -.-> HUMAN_REVIEW_REQUIRED;
 	await_user_approval -.-> USER_REJECTED;
 	await_user_approval -. &nbsp;PREPARE_COMPLAINT_PACKAGE&nbsp; .-> prepare_complaint_package;
 	draft_complaint --> validate_citations;
@@ -39,13 +42,16 @@ graph TD;
 	retrieve_guidance -. &nbsp;RETRIEVAL_SUFFICIENT&nbsp; .-> draft_complaint;
 	retrieve_guidance -. &nbsp;REWRITE_QUERY&nbsp; .-> rewrite_query;
 	rewrite_query --> retrieve_guidance;
+	validate_case -.-> HUMAN_REVIEW_REQUIRED;
 	validate_case -.-> NEEDS_EVIDENCE;
+	validate_case -.-> UNSUPPORTED_DISPUTE;
 	validate_case -. &nbsp;EVIDENCE_SUFFICIENT&nbsp; .-> extract_facts;
 	validate_citations -.-> HUMAN_REVIEW_REQUIRED;
 	validate_citations -.-> USER_APPROVAL_REQUIRED;
 	validate_citations -. &nbsp;REGENERATE_DRAFT&nbsp; .-> draft_complaint;
 	HUMAN_RESEARCH_REQUIRED --> __end__;
 	HUMAN_REVIEW_REQUIRED --> __end__;
+	UNSUPPORTED_DISPUTE --> __end__;
 	USER_REJECTED --> __end__;
 	prepare_complaint_package --> __end__;
 	await_missing_evidence -. &nbsp;INVALID_EVIDENCE_RESUME&nbsp; .-> await_missing_evidence;
@@ -67,8 +73,10 @@ derived from each other.
 `NEEDS_EVIDENCE` and `USER_APPROVAL_REQUIRED` are persisted statuses followed by nodes that call
 `interrupt()` exactly once. A later process uses the same `thread_id` and
 `Command(resume=validated_payload)` to continue. Invalid payloads store a content-free error code
-and route to a new interrupt. Model and retrieval nodes precede the approval interrupt, so approval
-resume does not replay them.
+and route to a new interrupt, but two distinct invalid evidence or approval attempts terminate at
+`HUMAN_REVIEW_REQUIRED`. Every JSON resume payload has a content-free fingerprint, so replaying the
+same payload while a thread is waiting is a no-op. Model and retrieval nodes precede the approval
+interrupt, so approval resume does not replay them.
 
 Approval creates a deterministic manual-use-only package whose status is always `not_submitted`.
 Rejection ends at `USER_REJECTED`. The runtime checks the latest snapshot before resuming; a command

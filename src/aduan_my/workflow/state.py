@@ -9,6 +9,7 @@ from typing import Annotated, Literal, Protocol, TypedDict
 
 from pydantic import BaseModel, TypeAdapter
 
+from aduan_my.application.evidence_graph import EvidenceGraphSummary
 from aduan_my.application.language_model_schemas import ConfirmedFact, EvidenceText
 from aduan_my.domain.enums import DisputeType
 
@@ -17,6 +18,7 @@ type JsonObject = dict[str, JsonValue]
 type WorkflowOutcome = Literal[
     "IN_PROGRESS",
     "NEEDS_EVIDENCE",
+    "UNSUPPORTED_DISPUTE",
     "HUMAN_RESEARCH_REQUIRED",
     "HUMAN_REVIEW_REQUIRED",
     "USER_APPROVAL_REQUIRED",
@@ -73,6 +75,7 @@ class DisputeWorkflowState(TypedDict):
     confirmed_facts: list[ConfirmedFactState]
     validated: bool
     evidence_complete: bool
+    evidence_graph_summary: JsonObject
     missing_evidence_fields: list[str]
     extracted_facts: list[JsonObject]
     current_query: str
@@ -91,7 +94,11 @@ class DisputeWorkflowState(TypedDict):
     verified_answer: JsonObject | None
     rendered_text: str | None
     evidence_resume_valid: bool | None
+    evidence_resume_attempts: int
     approval_resume_valid: bool | None
+    approval_resume_attempts: int
+    last_resume_fingerprint: str | None
+    processed_resume_fingerprints: list[str]
     approval_decision: str | None
     resume_error: str | None
     complaint_package: JsonObject | None
@@ -103,6 +110,7 @@ class DisputeWorkflowState(TypedDict):
 class WorkflowStateUpdate(TypedDict, total=False):
     validated: bool
     evidence_complete: bool
+    evidence_graph_summary: JsonObject
     missing_evidence_fields: list[str]
     extracted_facts: list[JsonObject]
     current_query: str
@@ -123,7 +131,11 @@ class WorkflowStateUpdate(TypedDict, total=False):
     evidence: list[EvidenceState]
     confirmed_facts: list[ConfirmedFactState]
     evidence_resume_valid: bool | None
+    evidence_resume_attempts: int
     approval_resume_valid: bool | None
+    approval_resume_attempts: int
+    last_resume_fingerprint: str | None
+    processed_resume_fingerprints: list[str]
     approval_decision: str | None
     resume_error: str | None
     complaint_package: JsonObject | None
@@ -162,7 +174,7 @@ def initial_workflow_state(
 
     timestamp = created_at.isoformat()
     state: DisputeWorkflowState = {
-        "schema_version": 3,
+        "schema_version": 6,
         "case_id": case_id,
         "dispute_type": dispute_type.value,
         "created_at": timestamp,
@@ -182,6 +194,7 @@ def initial_workflow_state(
         ],
         "validated": False,
         "evidence_complete": False,
+        "evidence_graph_summary": model_to_json_object(EvidenceGraphSummary.empty()),
         "missing_evidence_fields": [],
         "extracted_facts": [],
         "current_query": question,
@@ -200,7 +213,11 @@ def initial_workflow_state(
         "verified_answer": None,
         "rendered_text": None,
         "evidence_resume_valid": None,
+        "evidence_resume_attempts": 0,
         "approval_resume_valid": None,
+        "approval_resume_attempts": 0,
+        "last_resume_fingerprint": None,
+        "processed_resume_fingerprints": [],
         "approval_decision": None,
         "resume_error": None,
         "complaint_package": None,

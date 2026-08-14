@@ -12,6 +12,7 @@ from pydantic import TypeAdapter
 
 from aduan_my.exceptions import WorkflowResumeError
 from aduan_my.workflow.graph import DisputeWorkflowGraph
+from aduan_my.workflow.resume import resume_payload_fingerprint
 from aduan_my.workflow.state import DisputeWorkflowState, JsonValue, validate_workflow_state
 
 _JSON_VALUE_ADAPTER: TypeAdapter[JsonValue] = TypeAdapter(JsonValue)
@@ -77,6 +78,20 @@ def start_workflow(
     return result
 
 
+def inspect_workflow(
+    graph: DisputeWorkflowGraph,
+    *,
+    thread_id: str,
+) -> WorkflowRunResult:
+    """Load one persisted thread without invoking or mutating the workflow."""
+
+    config = thread_config(thread_id)
+    current = graph.get_state(config)
+    if not current.values:
+        raise WorkflowResumeError("no checkpoint exists for thread_id")
+    return _snapshot_result(graph, config)
+
+
 def resume_workflow(
     graph: DisputeWorkflowGraph,
     *,
@@ -96,6 +111,12 @@ def resume_workflow(
     if not current.interrupts:
         raise WorkflowResumeError("thread is not waiting for human input")
     validated_payload = _JSON_VALUE_ADAPTER.validate_python(resume_payload)
+    fingerprint = resume_payload_fingerprint(validated_payload)
+    current_state = validate_workflow_state(current.values)
+    if fingerprint in current_state["processed_resume_fingerprints"]:
+        result = _snapshot_result(graph, config)
+        _LOGGER.info("workflow_duplicate_resume_ignored outcome=%s", result.state["outcome"])
+        return result
     graph.invoke(cast(Command[object], Command(resume=validated_payload)), config=config)
     result = _snapshot_result(graph, config)
     _LOGGER.info("workflow_resumed outcome=%s", result.state["outcome"])

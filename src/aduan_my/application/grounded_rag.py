@@ -81,6 +81,22 @@ def sources_conflict(retrieved: Iterable[HybridRetrievalResult]) -> bool:
     return False
 
 
+def _has_stale_source_metadata(
+    candidate: HybridRetrievalResult,
+    config: GroundedRagConfig,
+) -> bool:
+    """Reject impossible or below-cutoff source dates before generation."""
+
+    citation = candidate.citation
+    if citation.effective_date is not None and citation.effective_date > citation.retrieval_date:
+        return True
+    if config.minimum_effective_date is None:
+        return False
+    return (
+        citation.effective_date is None or citation.effective_date < config.minimum_effective_date
+    )
+
+
 def verify_generated_claims(
     generated: DraftCitedComplaintResponse,
     context: tuple[ContextChunk, ...],
@@ -168,14 +184,24 @@ def retrieve_grounding_context(
             context_truncated=False,
             abstention_reason=AbstentionReason.IRRELEVANT_RETRIEVAL,
         )
-    if sources_conflict(relevant):
+    current = tuple(
+        candidate for candidate in relevant if not _has_stale_source_metadata(candidate, config)
+    )
+    if not current:
+        return GroundingContextResult(
+            retrieved_chunks=retrieved,
+            context_chunks=(),
+            context_truncated=False,
+            abstention_reason=AbstentionReason.STALE_SOURCE_METADATA,
+        )
+    if sources_conflict(current):
         return GroundingContextResult(
             retrieved_chunks=retrieved,
             context_chunks=(),
             context_truncated=False,
             abstention_reason=AbstentionReason.CONFLICTING_SOURCES,
         )
-    context, context_truncated = construct_context(relevant, config)
+    context, context_truncated = construct_context(current, config)
     return GroundingContextResult(
         retrieved_chunks=retrieved,
         context_chunks=context,

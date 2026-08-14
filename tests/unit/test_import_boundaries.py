@@ -39,12 +39,9 @@ def test_retrieval_services_do_not_import_concrete_adapters() -> None:
         ), module_path
 
 
-def test_google_sdk_is_confined_to_the_gemini_adapter() -> None:
+def test_google_sdk_is_not_imported_by_the_application() -> None:
     source_root = Path("src/aduan_my")
-    allowed_module = Path("src/aduan_my/adapters/llm/gemini.py")
     for module_path in source_root.rglob("*.py"):
-        if module_path == allowed_module:
-            continue
         tree = ast.parse(module_path.read_text(encoding="utf-8"), filename=str(module_path))
         imported_modules = {
             node.module

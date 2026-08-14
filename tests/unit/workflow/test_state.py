@@ -23,6 +23,7 @@ def test_workflow_state_round_trips_through_json() -> None:
     decoded = json.loads(payload)
     assert decoded["case_id"] == "SYNTH-WORKFLOW-001"
     assert decoded["draft"] is None
+    assert decoded["evidence_graph_summary"]["node_count"] == 0
 
 
 def test_workflow_state_rejects_arbitrary_python_objects() -> None:

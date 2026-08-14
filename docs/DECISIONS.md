@@ -10,28 +10,28 @@ This file is both a lightweight architecture decision record and the dependency 
 
 ## ADR-001 — Use a local modular monolith
 
-**Status:** Accepted  
+**Status:** Accepted
 **Decision:** Build one Python 3.12 application with explicit internal layers and local persistence. Do not introduce microservices, Docker, or a dependency-injection framework for the MVP.  
 **Rationale:** The learning goals are RAG and state-machine engineering. Distributed deployment would add operational concepts without improving those lessons. Explicit constructor/function wiring at a small composition root is sufficient.  
 **Consequences:** Boundaries are enforced by imports, reviews, typing, and tests rather than network APIs. A future deployment decision must not weaken the domain/application boundaries.
 
 ## ADR-002 — Protect the domain with application-owned ports
 
-**Status:** Accepted  
-**Decision:** Domain code imports no LangGraph, Qdrant, FastEmbed, Gemini, Streamlit, or checkpointer types. Application-owned `Protocol` interfaces define meaningful external seams; adapters implement them.  
+**Status:** Accepted
+**Decision:** Domain code imports no LangGraph, Qdrant, FastEmbed, Ollama client details, Streamlit, or checkpointer types. Application-owned `Protocol` interfaces define meaningful external seams; adapters implement them.
 **Rationale:** Vendor replacement, deterministic testing, and readable business rules should not require framework objects.  
 **Consequences:** Vendor request/response translation happens once at adapter boundaries. Do not create interfaces around trivial in-memory collections or stable internal functions merely to claim abstraction.
 
 ## ADR-003 — Use an explicit bounded LangGraph state machine
 
-**Status:** Accepted  
+**Status:** Accepted
 **Decision:** Use LangGraph OSS for small orchestration nodes, pure deterministic routing, explicit JSON-serializable state, bounded correction attempts, SQLite checkpoints, and human interrupts. No autonomous multi-agent architecture or open-ended loops.  
 **Rationale:** Visible control flow is a primary learning objective and a safety mechanism.  
 **Consequences:** Business rules reside in domain/application services, not nodes. Route functions receive state and return a route without side effects. There is no submission node.
 
 ## ADR-004 — Keep execution, evidence, and retrieval structures separate
 
-**Status:** Accepted  
+**Status:** Accepted (recorded)
 **Decision:** LangGraph controls execution; NetworkX represents case-evidence relationships; Qdrant stores/searches embeddings of reviewed official guidance.  
 **Rationale:** Each structure has a different semantic purpose. Combining them creates implicit routing and obscures provenance.  
 **Consequences:** A raw NetworkX graph is reconstructed inside a service and is not stored in workflow state. User evidence is not added to the official-guidance vector collection.
@@ -39,7 +39,7 @@ This file is both a lightweight architecture decision record and the dependency 
 ## ADR-005 — Require structured generation and deterministic citation validation
 
 **Status:** Accepted  
-**Decision:** All Gemini output passes an explicit Pydantic schema. Procedural/legal claims must reference stable IDs from the retrieved chunk set, and a deterministic validator resolves metadata. Missing support causes bounded revision or abstention.  
+**Decision:** All Ollama output passes an explicit Pydantic schema. Procedural/legal claims must reference stable IDs from the retrieved chunk set, and a deterministic validator resolves metadata. Missing support causes bounded revision or abstention.
 **Rationale:** Fluent text is not evidence. The application, not the model, owns citation integrity.  
 **Consequences:** Free-form fallbacks and invented source metadata are prohibited. Schema or citation failure is visible and safely terminal after the configured retry limit.
 
@@ -60,16 +60,16 @@ This file is both a lightweight architecture decision record and the dependency 
 ## ADR-008 — Offline, fake-driven tests by default
 
 **Status:** Accepted  
-**Decision:** Default pytest runs use deterministic fakes behind protocols and cannot call Gemini, the network, or trigger model downloads. External/model tests are marked `integration` and opt-in.  
+**Decision:** Default pytest runs use deterministic fakes behind protocols and cannot call Ollama, the network, or trigger model downloads. External/model tests are marked `integration` and opt-in.
 **Rationale:** Tests must be reproducible, fast, and free to run.  
 **Consequences:** Adapter contract tests and a small opt-in integration suite cover real boundaries; most behavior is proven without them. Each phase also runs Ruff and mypy.
 
 ## ADR-009 — Local model access through an application-owned interface
 
 **Status:** Accepted  
-**Decision:** Use the `google-genai` SDK only inside an LLM adapter implementing the application-owned structured-generation protocol. Do not use the OpenAI API.  
-**Rationale:** This prevents vendor data types and prompt mechanics from spreading through services and workflow code.  
-**Consequences:** Credentials, model names, timeouts, and bounded retry configuration live at the adapter/composition boundary. Service usage may have quotas or cost even though the SDK is open source; integration runs are explicitly opt-in.
+**Decision:** Use Ollama through its local OpenAI-compatible HTTP endpoint only inside an LLM adapter implementing the application-owned structured-generation protocol. Do not use a hosted model API.
+**Rationale:** This prevents provider data types and prompt mechanics from spreading through services and workflow code while keeping inference local for the learning project.
+**Consequences:** Endpoint, API-key placeholder, model name, timeout, and bounded retry configuration live at the adapter/composition boundary. The local model must be installed and running; integration runs are explicitly opt-in.
 
 ## Approved dependency register
 
@@ -83,12 +83,12 @@ No dependency may be added to project configuration until it appears here with p
 | Pydantic | Typed validation and structured schemas | MIT | Free/open source |
 | Qdrant client / Local Mode | Local vector storage and similarity search | Apache-2.0 | Free/open source; paid/hosted databases excluded |
 | FastEmbed | Local embedding integration | Apache-2.0 | Free/open source; first model download uses network/storage |
-| `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` model | Multilingual embedding weights | Apache-2.0 (verify model card at pin/download) | Free weights; local compute/storage required |
-| SQLite / LangGraph SQLite checkpointer package | Local workflow checkpoints | SQLite public domain; checkpointer package license to verify at pin | Free/local |
-| `google-genai` | Gemini SDK inside the LLM adapter | Apache-2.0 | SDK is free/open source; Gemini service may offer free quota and may charge beyond it, so use is opt-in/configured |
-| `httpx` | Translate SDK request timeouts at the Gemini adapter boundary | BSD-3-Clause | Free/open source; no direct application network use |
+| `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` model | Multilingual embedding weights | Apache-2.0 (recorded from the model card) | Free weights; local compute/storage required |
+| SQLite / LangGraph SQLite checkpointer package | Local workflow checkpoints | SQLite public domain; `langgraph-checkpoint-sqlite` MIT | Free/local |
+| `httpx` | Call Ollama's local OpenAI-compatible endpoint and translate transport errors at the adapter boundary | BSD-3-Clause | Free/open source; local inference service only |
 | pypdf | Text extraction from text-based PDFs | BSD-3-Clause | Free/open source |
-| NetworkX | In-memory evidence relationship graphs | BSD-3-Clause | Free/open source |
+| NetworkX | In-memory typed evidence relationship graph | BSD-3-Clause | Free/open source; no graph database or hosted service |
+| `types-networkx` | Strict mypy stubs for the NetworkX graph adapter | MIT | Free/open source; development-only typing support |
 | Streamlit | Local learning UI | Apache-2.0 | Free/open source for local use; hosted services not required |
 | pytest | Test runner and markers | MIT | Free/open source |
 | Ruff | Linting and formatting | MIT | Free/open source |
@@ -159,7 +159,7 @@ repeatable and allows a future migration without confusing old and new IDs.
 or whitespace differences produces the same ID. A material content, source-version, page/section,
 or position change produces a different chunk ID. Supplied IDs are re-derived and rejected if they
 do not match their content. The dependency configuration intentionally contains no LangGraph,
-Qdrant, FastEmbed, Gemini, NetworkX, or Streamlit package. All listed tools are free/open source:
+Qdrant, FastEmbed, Ollama client details, NetworkX, or Streamlit package. All listed tools are free/open source:
 Pydantic, pytest, Ruff, mypy, and Hatchling use the MIT license; uv uses MIT OR Apache-2.0.
 
 ## ADR-011 — Reviewed snapshots and deterministic heading-aware ingestion
@@ -233,32 +233,31 @@ FastEmbed upgrade requires rerunning the bilingual retrieval evaluation before a
 **Decision:** Step 5 introduces `LanguageModelPort` with exactly four typed tasks: extract dispute
 facts, rewrite a retrieval query, draft a cited complaint, and grade evidence support. Every task
 uses application-owned Pydantic request and response schemas. `DeterministicFakeLanguageModel` is
-the offline default. `GeminiLanguageModel` alone imports the official `google-genai` SDK and uses a
-single centrally configured model name (default `gemini-2.5-flash`), a 30-second request timeout,
-one SDK transport attempt, and at most one application-level repair after malformed structured
-output. Provider, timeout, and malformed-output failures become AduanMY exceptions without vendor
-payloads. No LangGraph dependency or workflow routing is introduced.
+the offline default. `OllamaLanguageModel` alone imports the HTTP client and uses a single centrally
+configured model name (default `qwen2.5:1.5b`), a 120-second request timeout, one HTTP transport
+attempt, and at most one application-level repair after malformed structured output. Provider,
+timeout, and malformed-output failures become AduanMY exceptions without provider payloads. No
+LangGraph dependency or workflow routing is introduced.
 
 Prompts use application-controlled system rules plus a labeled JSON envelope. User evidence and
 retrieved passages are explicitly untrusted data, cannot change routing or permissions, and cannot
 authorize tools or submission; the adapter supplies no tools. Deterministic reference validation
 rejects evidence and chunk IDs absent from the request. Logging records only sanitized event,
 task, attempt, provider, and numeric provider-code fields. Configuration defaults to the fake;
-`GEMINI_API_KEY` is validated only when Gemini is selected.
+`ADUANMY_OLLAMA_API_KEY` is validated only when Ollama is selected.
 
 **Rationale:** Four business-shaped methods prevent a generic generation API from becoming an
 unreviewed prompt or tool escape hatch. Application-owned records make offline tests deterministic
-and let another provider replace Gemini without changing application services. A single bounded
+and let another provider replace Ollama without changing application services. A single bounded
 repair demonstrates schema correction while preventing open-ended model loops.
 
-**Privacy, quota, and cost:** The `google-genai` SDK 1.x is Apache-2.0 and free/open source, but the
-Gemini service is external and quota/cost terms vary. Free-tier limits are model/project/region
-dependent and may enforce RPM, TPM, and RPD; current limits must be checked in AI Studio. Google's
-current Gemini terms say unpaid-service inputs and outputs may be used for product improvement and
-may be reviewed by humans, and warn against sensitive, confidential, or personal information.
-AduanMY therefore remains synthetic-data-only on every tier. The credentialed smoke test is marked
-`integration`, excluded by default, and may consume quota or incur cost. `httpx` is BSD-3-Clause,
-free/open source, and is direct only so the adapter can translate SDK timeout errors.
+**Privacy, quota, and cost:** Ollama inference is local and does not require a hosted model quota or
+remote API key. The configured model must be downloaded into the local Ollama installation, and
+runtime speed and quality depend on local hardware and model size. AduanMY remains
+synthetic-data-only because local execution does not itself provide production privacy, retention,
+access-control, or security guarantees. The local smoke test is marked `integration`, excluded by
+default, and requires a running Ollama service. `httpx` is BSD-3-Clause, free/open source, and is
+used only at the adapter boundary.
 
 **Consequences:** Provider SDK clients, requests, responses, exceptions, and schema types never
 cross the adapter. The port cannot submit complaints, select workflow routes, call tools, or accept
@@ -301,7 +300,7 @@ IDs and metadata. Conservative abstention is safer than repairing or reconciling
 irrelevant, stale, ambiguous, or contradictory support.
 
 **Consequences:** The service is independently unit-testable with deterministic retrieval and LLM
-fakes. Prompt injection inside retrieved text remains data because the Gemini prompt boundary keeps
+fakes. Prompt injection inside retrieved text remains data because the Ollama prompt boundary keeps
 system rules and retrieved content separate and supplies no tools. Workflow state and human
 approval remain deferred; no output can submit or communicate a complaint.
 
@@ -400,3 +399,33 @@ other work before an interrupt from being replayed when its node restarts.
 synthetic-data-only under the MVP policy. Default application composition must not use in-memory
 persistence; `InMemorySaver` is permitted only in unit tests. The application still has no
 submission capability.
+
+## ADR-019 — Final hardening remains fake-first and fail-closed
+
+**Status:** Accepted
+**Decision:** The final hardening phase adds three complete synthetic scenarios, fake-only end-to-end
+tests, adversarial boundary tests, an opt-in Ollama smoke test, retrieval and compiled-graph route
+reports, and documentation of threats and limitations. It does not add a provider, a hosted service,
+OCR, web search, PII storage, or a submission capability.
+
+Contradictory confirmed facts route to `HUMAN_REVIEW_REQUIRED` before extraction or retrieval.
+Unsupported dispute values route to a distinct `UNSUPPORTED_DISPUTE` terminal. Source freshness is
+an explicit `minimum_effective_date` policy; a source with an impossible effective date or a date
+below that configured cutoff is excluded from grounding and produces `stale_source_metadata` when no
+usable alternative remains. Unknown effective dates remain explicit and are not fabricated.
+
+Evidence resume payloads reject duplicate IDs. Every resume command receives a content-free SHA-256
+fingerprint; replaying the same command is a no-op. Invalid evidence and approval resumes are each
+bounded to two distinct attempts before human review. Citation regeneration remains bounded to one
+repair after the first failed validation, and retrieval remains bounded to two attempts.
+
+**Rationale:** The final acceptance criteria are safety and inspectability criteria, not feature
+count. A deterministic fake-first path makes the three scenarios reproducible and keeps the default
+quality gate offline. Explicit terminals and counters make failure and termination visible rather
+than relying on provider behavior or an implicit loop.
+
+**Consequences:** The new reports show route/edge coverage and synthetic retrieval metrics, but neither
+is evidence of legal correctness, production security, comprehensive Malaysian coverage, or safe use
+with real consumer data. The dependency review remains in
+[`docs/DEPENDENCY_REVIEW.md`](DEPENDENCY_REVIEW.md); every current direct dependency remains needed
+for the documented MVP path, while Ollama is optional and local.

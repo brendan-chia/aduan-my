@@ -111,3 +111,56 @@ class TimelineEvent(DomainModel):
             raise ValueError("event_id does not match the event content")
         object.__setattr__(self, "event_id", expected_id)
         return self
+
+
+class MerchantStatement(DomainModel):
+    """A merchant-authored statement derived from one evidence item."""
+
+    statement_id: str = ""
+    evidence_id: str = Field(pattern=r"^evidence_v1_[0-9a-f]{64}$")
+    status: EvidenceStatus
+    statement: str = Field(min_length=1, max_length=100_000)
+    normalized_statement: str = Field(min_length=1, max_length=100_000)
+    observed_at: AwareDatetime | None = None
+
+    @model_validator(mode="after")
+    def validate_statement_identity(self) -> MerchantStatement:
+        if self.normalized_statement != normalize_content(self.statement):
+            raise ValueError("normalized_statement must be the canonical form of statement")
+        expected_id = stable_id("merchant_statement", self.evidence_id, self.statement)
+        if self.statement_id and self.statement_id != expected_id:
+            raise ValueError("statement_id does not match the statement content")
+        object.__setattr__(self, "statement_id", expected_id)
+        return self
+
+
+class SourceRule(DomainModel):
+    """A validated rule describing evidence or claims required by a source."""
+
+    rule_id: str = ""
+    title: str = Field(min_length=1, max_length=500)
+    description: str = Field(min_length=1, max_length=2_000)
+    required_claim_types: tuple[ClaimType, ...] = Field(default=(), max_length=20)
+    required_evidence_kinds: tuple[EvidenceKind, ...] = Field(default=(), max_length=20)
+    source_chunk_ids: tuple[str, ...] = Field(default=(), max_length=20)
+
+    @model_validator(mode="after")
+    def validate_rule_identity(self) -> SourceRule:
+        if len(self.required_claim_types) != len(set(self.required_claim_types)):
+            raise ValueError("required_claim_types must be unique")
+        if len(self.required_evidence_kinds) != len(set(self.required_evidence_kinds)):
+            raise ValueError("required_evidence_kinds must be unique")
+        if len(self.source_chunk_ids) != len(set(self.source_chunk_ids)):
+            raise ValueError("source_chunk_ids must be unique")
+        expected_id = stable_id(
+            "source_rule",
+            self.title,
+            self.description,
+            *sorted(self.required_claim_types, key=lambda value: value.value),
+            *sorted(self.required_evidence_kinds, key=lambda value: value.value),
+            *sorted(self.source_chunk_ids),
+        )
+        if self.rule_id and self.rule_id != expected_id:
+            raise ValueError("rule_id does not match the rule content")
+        object.__setattr__(self, "rule_id", expected_id)
+        return self

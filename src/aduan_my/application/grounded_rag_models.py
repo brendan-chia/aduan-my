@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 from enum import StrEnum
 
 from pydantic import Field, model_validator
@@ -20,6 +21,7 @@ class AbstentionReason(StrEnum):
     NO_RESULTS = "no_results"
     IRRELEVANT_RETRIEVAL = "irrelevant_retrieval"
     CONFLICTING_SOURCES = "conflicting_sources"
+    STALE_SOURCE_METADATA = "stale_source_metadata"
     CONTEXT_LIMIT = "context_limit"
     MISSING_CITATION = "missing_citation"
     INVENTED_CITATION = "invented_citation"
@@ -39,6 +41,7 @@ class GroundedRagConfig(LanguageModelSchema):
     max_context_chars: int = Field(default=12_000, ge=1, le=200_000)
     minimum_fused_score: float = Field(default=0.02, ge=0.0)
     minimum_query_coverage: float = Field(default=0.25, ge=0.0, le=1.0)
+    minimum_effective_date: date | None = None
 
 
 class GroundedRagRequest(LanguageModelSchema):

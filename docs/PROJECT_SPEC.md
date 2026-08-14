@@ -83,10 +83,16 @@ Approval only records the user's review decision. The product has no submission 
 - Return bounded top-k results with scores and full chunk metadata.
 - Treat retrieval as candidate selection, not a determination that text is authoritative or applicable.
 - Support abstention when retrieval is empty, below a defined relevance threshold, incomplete, contradictory, or missing required metadata.
+- When a configured freshness cutoff is present, exclude source chunks with an older, unknown, or
+  temporally impossible effective date; abstain if no usable alternative remains.
 
 ### FR-5 — Evidence relationship analysis
 
 - Use NetworkX to model evidence entities and typed relationships for explainable completeness checks.
+- Support `Claim`, `EvidenceItem`, `TimelineEvent`, `MerchantStatement`, and `SourceRule` nodes.
+- Support `SUPPORTS`, `CONTRADICTS`, `PRECEDES`, `REQUIRES`, and `DERIVED_FROM` edges.
+- Require stable node/edge IDs and provenance on every edge; validate any LLM-proposed relationship before acceptance.
+- Export a deterministic JSON representation and summarize unsupported claims, conflicts, timeline events, and missing rule requirements.
 - Serialize only a primitive node/edge representation into workflow state; reconstruct the NetworkX object within the responsible service.
 - Use deterministic domain rules, not graph centrality or an LLM, to decide required evidence for each supported dispute.
 
@@ -120,7 +126,7 @@ Approval only records the user's review decision. The product has no submission 
 - **Traceability:** a displayed source citation must resolve to the exact indexed chunk and source metadata used in the run.
 - **Reproducibility:** unchanged source material and chunking configuration produce the same stable chunk IDs.
 - **Validation:** all model responses are accepted only after Pydantic validation.
-- **Offline default tests:** pytest must not call Gemini, access the network, or download models except in opt-in `integration` tests.
+- **Offline default tests:** pytest must not call Ollama, access the network, or download models except in opt-in `integration` tests.
 - **Typing and style:** production code is typed and must pass mypy and Ruff.
 - **Privacy posture:** use synthetic data only. The MVP is not designed or represented as safe storage for real personal or financial data.
 - **Failure clarity:** errors, low retrieval confidence, stale/unknown dates, contradictions, and missing information are visible to the user.
@@ -151,6 +157,8 @@ START
   -> validate_intake
   -> extract_evidence
   -> assess_completeness
+       -> UNSUPPORTED_DISPUTE -> END
+       -> contradictory complete evidence -> HUMAN_REVIEW_REQUIRED -> END
        -> NEEDS_EVIDENCE -> await_missing_evidence (interrupt)
             -> Command(resume=validated_evidence) -> assess_completeness
   -> retrieve_guidance
@@ -171,6 +179,12 @@ persistence cursor and is separate from the domain `case_id` stored in state. Th
 no `submit_complaint` state. A revision route must have a small configured attempt limit and must
 terminate safely.
 
+The implementation bounds retrieval to two attempts, citation correction to one regeneration, and
+invalid evidence/approval resumes to two distinct attempts. An exact duplicate resume payload is a
+no-op identified by a content-free fingerprint. Unsupported dispute values stop at
+`UNSUPPORTED_DISPUTE`; contradictory confirmed facts stop at `HUMAN_REVIEW_REQUIRED` before model
+generation.
+
 ## 8. Acceptance criteria for the eventual MVP
 
 - Both supported scenarios can traverse the graph using synthetic fixtures.
@@ -179,6 +193,10 @@ terminate safely.
 - Retrieved results expose all required metadata and stable IDs.
 - A procedural/legal sentence without a resolvable citation is blocked or replaced by abstention.
 - The workflow resumes from a local SQLite checkpoint at the human-review boundary.
+- The successful refused-refund, incomplete non-delivery, contradictory, and unsupported-boundary
+  synthetic scenarios have fake-only end-to-end coverage.
+- Every declared compiled-graph edge has a named route witness in
+  `reports/graph_path_coverage.md`.
 - Default tests run offline; integration tests are explicitly marked.
 - The UI has no submission control and no adapter capable of submission exists.
 - pytest, Ruff, Ruff format check, and mypy pass.

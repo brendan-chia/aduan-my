@@ -110,17 +110,20 @@ class HybridRetrievalResult(DomainModel):
 class CitationMetadata(DomainModel):
     """Complete citation metadata resolved from indexed payload, never generated."""
 
-    chunk_id: str
-    document_id: str
-    source_title: str
+    chunk_id: str = Field(pattern=r"^chunk_v1_[0-9a-f]{64}$")
+    document_id: str = Field(pattern=r"^document_v1_[0-9a-f]{64}$")
+    source_title: str = Field(min_length=1)
     official_url: HttpUrl
-    jurisdiction: str
-    document_type: str
+    jurisdiction: str = Field(min_length=1)
+    document_type: str = Field(
+        min_length=1,
+        pattern=r"^[a-z0-9][a-z0-9_-]*$",
+    )
     effective_date: date | None
     retrieval_date: date
     page_number: int | None
     section_heading: str | None
-    content_sha256: str
+    content_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
 
     @classmethod
     def from_chunk(cls, chunk: OfficialSourceChunk) -> CitationMetadata:

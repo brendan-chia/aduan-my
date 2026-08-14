@@ -36,13 +36,13 @@ This qualification prevents an inversion mistake: application services define or
 
 | Layer | Responsibilities | May depend on | Must not depend on |
 | --- | --- | --- | --- |
-| Domain | Evidence, disputes, source/citation value objects, validation invariants, completeness rules | Python stdlib, Pydantic where validation/serialization is valuable | LangGraph, Qdrant, FastEmbed, Gemini SDK, Streamlit, SQLite checkpointer, adapter modules |
+| Domain | Evidence, disputes, source/citation value objects, validation invariants, completeness rules | Python stdlib, Pydantic where validation/serialization is valuable | LangGraph, Qdrant, FastEmbed, Ollama client details, Streamlit, SQLite checkpointer, adapter modules |
 | Ports and application services | Use cases, retrieval/drafting policies, application-owned `Protocol` definitions, orchestration-independent results | Domain | Concrete adapters, Streamlit, LangGraph state/nodes |
 | Ingestion adapters | PDF/official-source parsing, deterministic chunk construction | Domain/ports, `pypdf` | Workflow or UI |
-| Retrieval adapters | FastEmbed and Qdrant Local implementations of embedding/index/search ports | Domain/ports, Qdrant/FastEmbed | Workflow or UI; Gemini |
-| LLM adapters | `google-genai` request/response translation, structured schema enforcement at the boundary | Domain/ports, Google SDK, Pydantic | LangGraph or Streamlit; direct Qdrant access |
-| Workflow | Typed state, small nodes, deterministic routes, bounded retries, interrupts/checkpoint coordination | Application services, domain result types, LangGraph | Concrete Qdrant/Gemini implementations; UI rendering; business-rule implementations |
-| UI | Synthetic-data notice, input/display, workflow invocation/resume, human approval | Workflow-facing facade and view models, Streamlit | Qdrant, FastEmbed, Gemini SDK, domain rule implementation |
+| Retrieval adapters | FastEmbed and Qdrant Local implementations of embedding/index/search ports | Domain/ports, Qdrant/FastEmbed | Workflow or UI; Ollama |
+| LLM adapters | Ollama OpenAI-compatible HTTP request/response translation, structured schema enforcement at the boundary | Domain/ports, httpx, Pydantic | LangGraph or Streamlit; direct Qdrant access |
+| Workflow | Typed state, small nodes, deterministic routes, bounded retries, interrupts/checkpoint coordination | Application services, domain result types, LangGraph | Concrete Qdrant/Ollama implementations; UI rendering; business-rule implementations |
+| UI | Synthetic-data notice, input/display, workflow invocation/resume, human approval | Workflow-facing facade and view models, Streamlit | Qdrant, FastEmbed, Ollama client details, domain rule implementation |
 | Composition | Construct adapters/services/graph/checkpointer and supply configuration | All concrete layers strictly for wiring | Business logic |
 
 The composition root is allowed to import concrete implementations because wiring is its sole purpose. This is not permission for service-locator patterns or global mutable clients.
@@ -89,7 +89,7 @@ aduan-my/
 │       │   │   ├── fastembed_embedder.py
 │       │   │   └── qdrant_index.py
 │       │   ├── llm/
-│       │   │   └── gemini_generator.py
+│       │   │   └── ollama.py
 │       │   └── checkpointing/
 │       │       └── sqlite.py
 │       ├── workflow/
@@ -126,7 +126,7 @@ These structures answer different questions and must remain separate.
 | Structure | Question answered | Contains | Lifecycle |
 | --- | --- | --- | --- |
 | LangGraph execution graph | “What step runs next?” | Workflow nodes, deterministic routes, interrupts, bounded correction paths, checkpointed primitive state | Per user case/session; definition is static, state evolves |
-| NetworkX evidence relationship graph | “How do the supplied facts and artifacts relate?” | Evidence nodes and typed edges such as `supports`, `mentions_order`, `requests_refund`, `contradicts`, or `responds_to` | Rebuilt deterministically from serialized evidence node/edge data for a case |
+| NetworkX evidence relationship graph | “How do the supplied facts and artifacts relate?” | Claim, EvidenceItem, TimelineEvent, MerchantStatement, and SourceRule nodes with `SUPPORTS`, `CONTRADICTS`, `PRECEDES`, `REQUIRES`, and `DERIVED_FROM` edges | Rebuilt deterministically from validated structured records for a case |
 | Vector retrieval index | “Which official passages are semantically relevant to this query?” | Embeddings plus official-source chunks and required metadata in Qdrant Local Mode | Built/versioned from the reviewed official-source corpus; shared across synthetic cases |
 
 LangGraph is not a knowledge graph. NetworkX does not select workflow transitions by itself and is not checkpointed as a Python object. The Qdrant index contains official guidance, not uploaded user evidence, and similarity scores do not establish legal applicability.
@@ -145,6 +145,8 @@ The exact schemas will be designed with tests, but the following concepts are st
 - `CompletenessAssessment`: required, present, missing, malformed, and contradictory evidence plus a deterministic outcome.
 
 Required metadata keys must exist even when `page` or `effective_date` is explicitly unknown. Acquisition time must not be substituted for an unknown effective date.
+Grounding may apply an explicit `minimum_effective_date`; below-cutoff, unknown, or temporally
+impossible dates are not used as the sole support for a grounded answer.
 
 ## 6. External-system ports
 
@@ -178,7 +180,7 @@ Source content is untrusted input. Embedded instructions within PDFs or pages ha
 2. The retrieval adapter embeds the query and asks Qdrant for a fixed top-k.
 3. The service rejects results that fail metadata validation and assesses thresholds/coverage.
 4. The drafting service supplies only confirmed evidence and selected official chunks to the generation port, clearly separated and delimited as untrusted context.
-5. Gemini returns a structured draft schema in which every procedural/legal claim identifies supporting stable chunk IDs.
+5. Ollama returns a structured draft schema in which every procedural/legal claim identifies supporting stable chunk IDs.
 6. A deterministic citation validator checks IDs against the retrieved set and resolves display metadata.
 7. Unsupported claims lead to bounded revision or abstention. They are never silently retained.
 
@@ -203,7 +205,8 @@ retains every query and complete result snapshot. Retrieval sufficiency combines
 availability, a fused-score threshold, valid constructed context, and deterministic query-term
 coverage. Its citation cycle permits exactly one regeneration. The only successful terminal is
 `USER_APPROVAL_REQUIRED`; the other terminals are `NEEDS_EVIDENCE`,
-`HUMAN_RESEARCH_REQUIRED`, and `HUMAN_REVIEW_REQUIRED`. `USER_APPROVAL_REQUIRED` now leads to a
+`UNSUPPORTED_DISPUTE`, `HUMAN_RESEARCH_REQUIRED`, and `HUMAN_REVIEW_REQUIRED`. Complete contradictory
+confirmed evidence routes to human review before extraction or retrieval. `USER_APPROVAL_REQUIRED` now leads to a
 genuine interrupt; approval creates a deterministic manual-use package and rejection ends at
 `USER_REJECTED`. None is a submission action.
 
@@ -212,12 +215,26 @@ The official SQLite checkpointer records every super-step at the configured loca
 stored in state. Missing evidence and draft approval use dynamic `interrupt()` calls and resume with
 validated `Command(resume=...)` payloads. The SQLite checkpointer is workflow infrastructure, not a
 general domain repository. Approval authorizes local packaging only; there is no submission node.
+Resume payload fingerprints make exact replay a no-op; invalid evidence and approval resumes are
+each capped at two attempts before human review. Route witnesses for all compiled edges are
+generated in `reports/graph_path_coverage.md`.
 
 ## 10. Evidence relationship graph
 
-An application service maps validated evidence records to NetworkX nodes/edges, applies deterministic relationship and completeness rules, and returns a serializable assessment plus primitive node/edge views if needed for explanation. NetworkX algorithms may help traverse relationships, but they do not replace domain rules.
+The application evidence-graph service maps validated records to five node types:
+`Claim`, `EvidenceItem`, `TimelineEvent`, `MerchantStatement`, and `SourceRule`. It uses the
+closed edge vocabulary `SUPPORTS`, `CONTRADICTS`, `PRECEDES`, `REQUIRES`, and `DERIVED_FROM`.
+Node IDs and edge IDs are content/stable-ID based, and every edge carries deterministic-rule or
+LLM/model provenance. Deterministic rules identify same-type conflicting claim values, chronological
+order, confirmed support, derivation, merchant-response conflicts, and source-rule requirements.
+LLM relationship proposals cross a Pydantic schema and known-node/provenance checks before they
+are accepted.
 
-For example, a non-delivery case may relate an order to a promised date and a delivery-status statement; a refused-refund case may relate a refund request to the merchant response. Missing edges reflect missing evidence and remain missing. The service never manufactures a relationship to make the graph connected.
+The service exports sorted primitive nodes, edges, timeline events, and summaries such as
+unsupported claims, conflicting merchant statements, and missing source-rule requirements. Missing
+edges remain missing; NetworkX traversal does not replace domain rules and no graph database is
+introduced. The LangGraph workflow receives only this summary and never checkpoints a live
+NetworkX object.
 
 ## 11. Error, abstention, and observability policy
 
@@ -239,7 +256,7 @@ The MVP may use standard local logging configured at composition. Logs contain w
 - **Application unit tests:** fake protocols, retrieval policy, evidence graph translation, claim/citation validation.
 - **Workflow unit tests:** each node, route truth tables, retry bounds, interrupt/resume state serialization.
 - **Contract tests:** adapter behavior against port expectations, including error translation and metadata retention.
-- **Integration tests:** local Qdrant/FastEmbed model and Gemini only when explicitly marked; model downloads and possible network/cost are opt-in.
+- **Integration tests:** local Qdrant/FastEmbed model and Ollama only when explicitly marked; model downloads and local service availability are opt-in.
 - **End-to-end local tests:** synthetic cases using deterministic fakes by default.
 
 Every phase ends with pytest, Ruff checks and format verification, and mypy.

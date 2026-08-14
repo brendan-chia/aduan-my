@@ -9,7 +9,9 @@ from pathlib import Path
 
 from aduan_my.exceptions import ConfigurationError
 
-DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
+DEFAULT_OLLAMA_BASE_URL = "http://127.0.0.1:11434/v1"
+DEFAULT_OLLAMA_MODEL = "qwen2.5:1.5b"
+DEFAULT_OLLAMA_API_KEY = "ollama"
 DEFAULT_CHECKPOINT_DB_PATH = Path("var/checkpoints/aduanmy.sqlite3")
 
 
@@ -22,9 +24,10 @@ class AppConfig:
     max_evidence_bytes: int = 5_000_000
     max_revision_attempts: int = 2
     language_model_provider: str = "fake"
-    gemini_model: str = DEFAULT_GEMINI_MODEL
-    gemini_api_key: str | None = field(default=None, repr=False)
-    gemini_timeout_seconds: int = 30
+    ollama_base_url: str = DEFAULT_OLLAMA_BASE_URL
+    ollama_model: str = DEFAULT_OLLAMA_MODEL
+    ollama_api_key: str = field(default=DEFAULT_OLLAMA_API_KEY, repr=False)
+    ollama_timeout_seconds: int = 120
     language_model_repair_attempts: int = 1
     checkpoint_db_path: Path = DEFAULT_CHECKPOINT_DB_PATH
 
@@ -68,17 +71,18 @@ def load_config(environ: Mapping[str, str] | None = None) -> AppConfig:
     if log_level not in {"DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"}:
         raise ConfigurationError("ADUANMY_LOG_LEVEL is invalid")
     language_model_provider = values.get("ADUANMY_LANGUAGE_MODEL_PROVIDER", "fake").strip().lower()
-    if language_model_provider not in {"fake", "gemini"}:
-        raise ConfigurationError("ADUANMY_LANGUAGE_MODEL_PROVIDER must be fake or gemini")
-    gemini_model = values.get("ADUANMY_GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip()
-    if not gemini_model:
-        raise ConfigurationError("ADUANMY_GEMINI_MODEL must not be blank")
-    gemini_api_key = values.get("GEMINI_API_KEY")
-    if gemini_api_key is not None:
-        gemini_api_key = gemini_api_key.strip() or None
-    if language_model_provider == "gemini" and gemini_api_key is None:
+    if language_model_provider not in {"fake", "ollama"}:
+        raise ConfigurationError("ADUANMY_LANGUAGE_MODEL_PROVIDER must be fake or ollama")
+    ollama_base_url = values.get("ADUANMY_OLLAMA_BASE_URL", DEFAULT_OLLAMA_BASE_URL).strip()
+    if not ollama_base_url:
+        raise ConfigurationError("ADUANMY_OLLAMA_BASE_URL must not be blank")
+    ollama_model = values.get("ADUANMY_OLLAMA_MODEL", DEFAULT_OLLAMA_MODEL).strip()
+    if not ollama_model:
+        raise ConfigurationError("ADUANMY_OLLAMA_MODEL must not be blank")
+    ollama_api_key = values.get("ADUANMY_OLLAMA_API_KEY", DEFAULT_OLLAMA_API_KEY).strip()
+    if language_model_provider == "ollama" and not ollama_api_key:
         raise ConfigurationError(
-            "GEMINI_API_KEY is required when ADUANMY_LANGUAGE_MODEL_PROVIDER=gemini"
+            "ADUANMY_OLLAMA_API_KEY must not be blank when ADUANMY_LANGUAGE_MODEL_PROVIDER=ollama"
         )
     checkpoint_path_value = values.get(
         "ADUANMY_CHECKPOINT_DB_PATH", str(DEFAULT_CHECKPOINT_DB_PATH)
@@ -91,9 +95,10 @@ def load_config(environ: Mapping[str, str] | None = None) -> AppConfig:
         max_evidence_bytes=_positive_int(values, "ADUANMY_MAX_EVIDENCE_BYTES", 5_000_000),
         max_revision_attempts=_positive_int(values, "ADUANMY_MAX_REVISION_ATTEMPTS", 2),
         language_model_provider=language_model_provider,
-        gemini_model=gemini_model,
-        gemini_api_key=gemini_api_key,
-        gemini_timeout_seconds=_positive_int(values, "ADUANMY_GEMINI_TIMEOUT_SECONDS", 30),
+        ollama_base_url=ollama_base_url,
+        ollama_model=ollama_model,
+        ollama_api_key=ollama_api_key,
+        ollama_timeout_seconds=_positive_int(values, "ADUANMY_OLLAMA_TIMEOUT_SECONDS", 120),
         language_model_repair_attempts=_bounded_int(
             values,
             "ADUANMY_LLM_REPAIR_ATTEMPTS",

@@ -1,0 +1,400 @@
+{
+  "all_declared_edges_covered": true,
+  "coverage_ratio": 1.0,
+  "covered_edge_count": 28,
+  "declared_edge_count": 28,
+  "edges": [
+    {
+      "source": "HUMAN_RESEARCH_REQUIRED",
+      "target": "__end__",
+      "witnesses": [
+        "weak_retrieval_exhaustion"
+      ]
+    },
+    {
+      "source": "HUMAN_REVIEW_REQUIRED",
+      "target": "__end__",
+      "witnesses": [
+        "citation_exhaustion",
+        "contradictory_claim_human_review",
+        "invalid_approval_resume_exhaustion",
+        "invalid_evidence_resume_exhaustion"
+      ]
+    },
+    {
+      "source": "NEEDS_EVIDENCE",
+      "target": "await_missing_evidence",
+      "witnesses": [
+        "incomplete_non_delivery_resume",
+        "invalid_evidence_resume_exhaustion"
+      ]
+    },
+    {
+      "source": "UNSUPPORTED_DISPUTE",
+      "target": "__end__",
+      "witnesses": [
+        "unsupported_dispute_boundary"
+      ]
+    },
+    {
+      "source": "USER_APPROVAL_REQUIRED",
+      "target": "await_user_approval",
+      "witnesses": [
+        "citation_regeneration_then_success",
+        "incomplete_non_delivery_resume",
+        "invalid_approval_resume_exhaustion",
+        "successful_refused_refund",
+        "weak_retrieval_then_success_and_rejection"
+      ]
+    },
+    {
+      "source": "USER_REJECTED",
+      "target": "__end__",
+      "witnesses": [
+        "weak_retrieval_then_success_and_rejection"
+      ]
+    },
+    {
+      "source": "__start__",
+      "target": "validate_case",
+      "witnesses": [
+        "citation_exhaustion",
+        "citation_regeneration_then_success",
+        "contradictory_claim_human_review",
+        "incomplete_non_delivery_resume",
+        "invalid_approval_resume_exhaustion",
+        "invalid_evidence_resume_exhaustion",
+        "successful_refused_refund",
+        "unsupported_dispute_boundary",
+        "weak_retrieval_exhaustion",
+        "weak_retrieval_then_success_and_rejection"
+      ]
+    },
+    {
+      "source": "await_missing_evidence",
+      "target": "HUMAN_REVIEW_REQUIRED",
+      "witnesses": [
+        "invalid_evidence_resume_exhaustion"
+      ]
+    },
+    {
+      "source": "await_missing_evidence",
+      "target": "await_missing_evidence",
+      "witnesses": [
+        "invalid_evidence_resume_exhaustion"
+      ]
+    },
+    {
+      "source": "await_missing_evidence",
+      "target": "validate_case",
+      "witnesses": [
+        "incomplete_non_delivery_resume"
+      ]
+    },
+    {
+      "source": "await_user_approval",
+      "target": "HUMAN_REVIEW_REQUIRED",
+      "witnesses": [
+        "invalid_approval_resume_exhaustion"
+      ]
+    },
+    {
+      "source": "await_user_approval",
+      "target": "USER_REJECTED",
+      "witnesses": [
+        "weak_retrieval_then_success_and_rejection"
+      ]
+    },
+    {
+      "source": "await_user_approval",
+      "target": "await_user_approval",
+      "witnesses": [
+        "invalid_approval_resume_exhaustion"
+      ]
+    },
+    {
+      "source": "await_user_approval",
+      "target": "prepare_complaint_package",
+      "witnesses": [
+        "citation_regeneration_then_success",
+        "incomplete_non_delivery_resume",
+        "successful_refused_refund"
+      ]
+    },
+    {
+      "source": "draft_complaint",
+      "target": "validate_citations",
+      "witnesses": [
+        "citation_exhaustion",
+        "citation_regeneration_then_success",
+        "incomplete_non_delivery_resume",
+        "invalid_approval_resume_exhaustion",
+        "successful_refused_refund",
+        "weak_retrieval_then_success_and_rejection"
+      ]
+    },
+    {
+      "source": "extract_facts",
+      "target": "retrieve_guidance",
+      "witnesses": [
+        "citation_exhaustion",
+        "citation_regeneration_then_success",
+        "incomplete_non_delivery_resume",
+        "invalid_approval_resume_exhaustion",
+        "successful_refused_refund",
+        "weak_retrieval_exhaustion",
+        "weak_retrieval_then_success_and_rejection"
+      ]
+    },
+    {
+      "source": "prepare_complaint_package",
+      "target": "__end__",
+      "witnesses": [
+        "citation_regeneration_then_success",
+        "incomplete_non_delivery_resume",
+        "successful_refused_refund"
+      ]
+    },
+    {
+      "source": "retrieve_guidance",
+      "target": "HUMAN_RESEARCH_REQUIRED",
+      "witnesses": [
+        "weak_retrieval_exhaustion"
+      ]
+    },
+    {
+      "source": "retrieve_guidance",
+      "target": "draft_complaint",
+      "witnesses": [
+        "citation_exhaustion",
+        "citation_regeneration_then_success",
+        "incomplete_non_delivery_resume",
+        "invalid_approval_resume_exhaustion",
+        "successful_refused_refund",
+        "weak_retrieval_then_success_and_rejection"
+      ]
+    },
+    {
+      "source": "retrieve_guidance",
+      "target": "rewrite_query",
+      "witnesses": [
+        "weak_retrieval_exhaustion",
+        "weak_retrieval_then_success_and_rejection"
+      ]
+    },
+    {
+      "source": "rewrite_query",
+      "target": "retrieve_guidance",
+      "witnesses": [
+        "weak_retrieval_exhaustion",
+        "weak_retrieval_then_success_and_rejection"
+      ]
+    },
+    {
+      "source": "validate_case",
+      "target": "HUMAN_REVIEW_REQUIRED",
+      "witnesses": [
+        "contradictory_claim_human_review"
+      ]
+    },
+    {
+      "source": "validate_case",
+      "target": "NEEDS_EVIDENCE",
+      "witnesses": [
+        "incomplete_non_delivery_resume",
+        "invalid_evidence_resume_exhaustion"
+      ]
+    },
+    {
+      "source": "validate_case",
+      "target": "UNSUPPORTED_DISPUTE",
+      "witnesses": [
+        "unsupported_dispute_boundary"
+      ]
+    },
+    {
+      "source": "validate_case",
+      "target": "extract_facts",
+      "witnesses": [
+        "citation_exhaustion",
+        "citation_regeneration_then_success",
+        "incomplete_non_delivery_resume",
+        "invalid_approval_resume_exhaustion",
+        "successful_refused_refund",
+        "weak_retrieval_exhaustion",
+        "weak_retrieval_then_success_and_rejection"
+      ]
+    },
+    {
+      "source": "validate_citations",
+      "target": "HUMAN_REVIEW_REQUIRED",
+      "witnesses": [
+        "citation_exhaustion"
+      ]
+    },
+    {
+      "source": "validate_citations",
+      "target": "USER_APPROVAL_REQUIRED",
+      "witnesses": [
+        "citation_regeneration_then_success",
+        "incomplete_non_delivery_resume",
+        "invalid_approval_resume_exhaustion",
+        "successful_refused_refund",
+        "weak_retrieval_then_success_and_rejection"
+      ]
+    },
+    {
+      "source": "validate_citations",
+      "target": "draft_complaint",
+      "witnesses": [
+        "citation_exhaustion",
+        "citation_regeneration_then_success"
+      ]
+    }
+  ],
+  "invalid_witness_edges": [],
+  "schema_version": 1,
+  "witnesses": [
+    {
+      "name": "successful_refused_refund",
+      "nodes": [
+        "__start__",
+        "validate_case",
+        "extract_facts",
+        "retrieve_guidance",
+        "draft_complaint",
+        "validate_citations",
+        "USER_APPROVAL_REQUIRED",
+        "await_user_approval",
+        "prepare_complaint_package",
+        "__end__"
+      ]
+    },
+    {
+      "name": "incomplete_non_delivery_resume",
+      "nodes": [
+        "__start__",
+        "validate_case",
+        "NEEDS_EVIDENCE",
+        "await_missing_evidence",
+        "validate_case",
+        "extract_facts",
+        "retrieve_guidance",
+        "draft_complaint",
+        "validate_citations",
+        "USER_APPROVAL_REQUIRED",
+        "await_user_approval",
+        "prepare_complaint_package",
+        "__end__"
+      ]
+    },
+    {
+      "name": "contradictory_claim_human_review",
+      "nodes": [
+        "__start__",
+        "validate_case",
+        "HUMAN_REVIEW_REQUIRED",
+        "__end__"
+      ]
+    },
+    {
+      "name": "unsupported_dispute_boundary",
+      "nodes": [
+        "__start__",
+        "validate_case",
+        "UNSUPPORTED_DISPUTE",
+        "__end__"
+      ]
+    },
+    {
+      "name": "weak_retrieval_then_success_and_rejection",
+      "nodes": [
+        "__start__",
+        "validate_case",
+        "extract_facts",
+        "retrieve_guidance",
+        "rewrite_query",
+        "retrieve_guidance",
+        "draft_complaint",
+        "validate_citations",
+        "USER_APPROVAL_REQUIRED",
+        "await_user_approval",
+        "USER_REJECTED",
+        "__end__"
+      ]
+    },
+    {
+      "name": "weak_retrieval_exhaustion",
+      "nodes": [
+        "__start__",
+        "validate_case",
+        "extract_facts",
+        "retrieve_guidance",
+        "rewrite_query",
+        "retrieve_guidance",
+        "HUMAN_RESEARCH_REQUIRED",
+        "__end__"
+      ]
+    },
+    {
+      "name": "citation_regeneration_then_success",
+      "nodes": [
+        "__start__",
+        "validate_case",
+        "extract_facts",
+        "retrieve_guidance",
+        "draft_complaint",
+        "validate_citations",
+        "draft_complaint",
+        "validate_citations",
+        "USER_APPROVAL_REQUIRED",
+        "await_user_approval",
+        "prepare_complaint_package",
+        "__end__"
+      ]
+    },
+    {
+      "name": "citation_exhaustion",
+      "nodes": [
+        "__start__",
+        "validate_case",
+        "extract_facts",
+        "retrieve_guidance",
+        "draft_complaint",
+        "validate_citations",
+        "draft_complaint",
+        "validate_citations",
+        "HUMAN_REVIEW_REQUIRED",
+        "__end__"
+      ]
+    },
+    {
+      "name": "invalid_evidence_resume_exhaustion",
+      "nodes": [
+        "__start__",
+        "validate_case",
+        "NEEDS_EVIDENCE",
+        "await_missing_evidence",
+        "await_missing_evidence",
+        "HUMAN_REVIEW_REQUIRED",
+        "__end__"
+      ]
+    },
+    {
+      "name": "invalid_approval_resume_exhaustion",
+      "nodes": [
+        "__start__",
+        "validate_case",
+        "extract_facts",
+        "retrieve_guidance",
+        "draft_complaint",
+        "validate_citations",
+        "USER_APPROVAL_REQUIRED",
+        "await_user_approval",
+        "await_user_approval",
+        "HUMAN_REVIEW_REQUIRED",
+        "__end__"
+      ]
+    }
+  ]
+}

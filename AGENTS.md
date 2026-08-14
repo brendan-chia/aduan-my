@@ -18,10 +18,10 @@ The MVP supports only e-commerce non-delivery and refused-refund disputes using 
 
 ## Dependency boundaries
 
-- Domain models and domain rules must not import LangGraph, Qdrant, FastEmbed, Gemini/`google-genai`, Streamlit, SQLite checkpointer types, or other infrastructure frameworks.
+- Domain models and domain rules must not import LangGraph, Qdrant, FastEmbed, Ollama client details, Streamlit, SQLite checkpointer types, or other infrastructure frameworks.
 - External systems must sit behind application-owned typed `Protocol` interfaces. This includes text generation, embeddings/vector search, official-source loading, clock/ID generation when nondeterminism matters, and persistence exposed to application services.
 - Adapters implement those protocols and translate external errors and schemas at the boundary. Do not leak vendor response objects into the domain, application services, workflow state, or UI.
-- Application services coordinate domain behavior and ports. Workflow code may call application services; UI code may invoke the workflow. Neither may reach directly into Qdrant or Gemini.
+- Application services coordinate domain behavior and ports. Workflow code may call application services; UI code may invoke the workflow. Neither may reach directly into Qdrant or Ollama.
 - Streamlit is a delivery adapter only. Business rules, evidence evaluation, retrieval policy, and prompt construction do not belong in UI callbacks.
 
 The required dependency direction is:
@@ -56,7 +56,7 @@ The arrow points toward code that may be depended on. See `docs/ARCHITECTURE.md`
 ## Testing and quality gates
 
 - Unit-test domain rules, application services, schema validation, chunk metadata, citation enforcement, deterministic routing, retry bounds, and abstention paths.
-- Tests must not call Gemini, make network requests, or download embedding models unless explicitly marked `integration`.
+- Tests must not call Ollama, make network requests, or download embedding models unless explicitly marked `integration`.
 - Default test runs must be deterministic and offline. Use fakes that implement application-owned protocols.
 - Integration tests must be opt-in and clearly document prerequisites, credentials, model downloads, and any possible service cost.
 - Add regression tests for any fixed defect involving routing, evidence integrity, citations, or safety boundaries.

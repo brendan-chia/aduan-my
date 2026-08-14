@@ -30,6 +30,15 @@ def test_incomplete_evidence_routes_to_needs_evidence() -> None:
     )
 
 
+def test_repeated_valid_but_still_incomplete_evidence_routes_to_human_review() -> None:
+    state = state_with(
+        evidence_complete=False,
+        evidence_resume_valid=True,
+        evidence_resume_attempts=2,
+    )
+    assert route_after_evidence_completeness(state) == "HUMAN_REVIEW_REQUIRED"
+
+
 def test_sufficient_retrieval_routes_to_drafting() -> None:
     state = state_with(retrieval_sufficient=True, retrieval_attempts=1)
     assert route_after_retrieval_sufficiency(state) == "RETRIEVAL_SUFFICIENT"

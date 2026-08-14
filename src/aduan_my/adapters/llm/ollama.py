@@ -1,14 +1,12 @@
-"""Gemini implementation of the narrow structured language-model port."""
+"""Ollama implementation of the structured language-model port."""
 
 from __future__ import annotations
 
 import logging
 from collections.abc import Callable
-from typing import TypeVar
+from typing import Any, TypeVar
 
 import httpx
-from google import genai
-from google.genai import errors, types
 from pydantic import ValidationError
 
 from aduan_my.adapters.llm.prompting import (
@@ -44,45 +42,49 @@ ResponseT = TypeVar("ResponseT", bound=LanguageModelSchema)
 _LOGGER = logging.getLogger(__name__)
 
 
-class GeminiLanguageModel:
-    """Translate application schemas to and from the official Google Gen AI SDK."""
+class OllamaLanguageModel:
+    """Call Ollama's local OpenAI-compatible API and validate every response."""
 
     def __init__(
         self,
         *,
+        base_url: str,
         api_key: str,
         model_name: str,
         timeout_seconds: int,
         max_repair_attempts: int = 1,
+        transport: httpx.BaseTransport | None = None,
     ) -> None:
+        if not base_url.strip():
+            raise ConfigurationError("ADUANMY_OLLAMA_BASE_URL must not be blank")
         if not api_key.strip():
-            raise ConfigurationError(
-                "GEMINI_API_KEY is required when ADUANMY_LANGUAGE_MODEL_PROVIDER=gemini"
-            )
+            raise ConfigurationError("ADUANMY_OLLAMA_API_KEY must not be blank")
         if not model_name.strip():
-            raise ConfigurationError("ADUANMY_GEMINI_MODEL must not be blank")
+            raise ConfigurationError("ADUANMY_OLLAMA_MODEL must not be blank")
         if timeout_seconds <= 0:
-            raise ConfigurationError("ADUANMY_GEMINI_TIMEOUT_SECONDS must be greater than zero")
+            raise ConfigurationError("ADUANMY_OLLAMA_TIMEOUT_SECONDS must be greater than zero")
         if max_repair_attempts not in {0, 1}:
             raise ConfigurationError("ADUANMY_LLM_REPAIR_ATTEMPTS must be zero or one")
+        self._base_url = base_url.rstrip("/")
         self._model_name = model_name
         self._max_repair_attempts = max_repair_attempts
-        self._client = genai.Client(
-            api_key=api_key,
-            http_options=types.HttpOptions(
-                timeout=timeout_seconds * 1_000,
-                retry_options=types.HttpRetryOptions(attempts=1),
-            ),
+        self._client = httpx.Client(
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+            },
+            timeout=timeout_seconds,
+            transport=transport,
         )
 
     @property
     def model_name(self) -> str:
-        """Configured provider model identifier, retained only by the adapter."""
+        """Return the configured local model identifier."""
 
         return self._model_name
 
     def close(self) -> None:
-        """Release the SDK's underlying HTTP resources."""
+        """Release the HTTP client's resources."""
 
         self._client.close()
 
@@ -95,70 +97,100 @@ class GeminiLanguageModel:
     ) -> ResponseT:
         for attempt in range(self._max_repair_attempts + 1):
             _LOGGER.info(
-                "language_model_request task=%s attempt=%d provider=gemini",
+                "language_model_request task=%s attempt=%d provider=ollama",
                 task,
                 attempt + 1,
             )
+            payload = {
+                "model": self._model_name,
+                "messages": [
+                    {"role": "system", "content": SYSTEM_RULES},
+                    {
+                        "role": "user",
+                        "content": build_prompt(
+                            task,
+                            request,
+                            repair=attempt > 0,
+                            response_schema=response_type.model_json_schema(),
+                        ),
+                    },
+                ],
+                "temperature": 0,
+                "stream": False,
+                "response_format": {"type": "json_object"},
+            }
             try:
-                response = self._client.models.generate_content(
-                    model=self._model_name,
-                    contents=build_prompt(task, request, repair=attempt > 0),
-                    config=types.GenerateContentConfig(
-                        system_instruction=SYSTEM_RULES,
-                        temperature=0,
-                        candidate_count=1,
-                        response_mime_type="application/json",
-                        response_schema=response_type,
-                    ),
+                response = self._client.post(
+                    f"{self._base_url}/chat/completions",
+                    json=payload,
                 )
-            except httpx.TimeoutException as exc:
-                _LOGGER.warning("language_model_timeout task=%s provider=gemini", task)
-                raise LanguageModelTimeoutError(
-                    f"Gemini timed out while performing {task.value}"
-                ) from exc
-            except errors.APIError as exc:
-                if exc.code in {408, 504}:
-                    _LOGGER.warning(
-                        "language_model_timeout task=%s provider=gemini code=%d", task, exc.code
-                    )
+                if response.status_code in {408, 504}:
                     raise LanguageModelTimeoutError(
-                        f"Gemini timed out while performing {task.value}"
-                    ) from exc
+                        f"Ollama timed out while performing {task.value}"
+                    )
+                response.raise_for_status()
+                raw_text = self._response_text(response)
+            except LanguageModelTimeoutError:
+                _LOGGER.warning("language_model_timeout task=%s provider=ollama", task)
+                raise
+            except httpx.TimeoutException as exc:
+                _LOGGER.warning("language_model_timeout task=%s provider=ollama", task)
+                raise LanguageModelTimeoutError(
+                    f"Ollama timed out while performing {task.value}"
+                ) from exc
+            except httpx.HTTPStatusError as exc:
                 _LOGGER.warning(
-                    "language_model_provider_error task=%s provider=gemini code=%d",
+                    "language_model_provider_error task=%s provider=ollama code=%d",
                     task,
-                    exc.code,
+                    exc.response.status_code,
                 )
                 raise LanguageModelProviderError(
-                    f"Gemini could not perform {task.value} (provider code {exc.code})"
+                    f"Ollama could not perform {task.value} "
+                    f"(provider code {exc.response.status_code})"
                 ) from exc
-            except Exception as exc:
+            except httpx.RequestError as exc:
                 _LOGGER.warning(
-                    "language_model_unexpected_error task=%s provider=gemini exception_type=%s",
+                    "language_model_provider_error task=%s provider=ollama exception_type=%s",
                     task,
                     type(exc).__name__,
                 )
-                raise LanguageModelProviderError(f"Gemini could not perform {task.value}") from exc
+                raise LanguageModelProviderError(f"Ollama could not perform {task.value}") from exc
+            except (ValueError, TypeError, KeyError, IndexError) as exc:
+                _LOGGER.warning(
+                    "language_model_provider_error task=%s provider=ollama exception_type=%s",
+                    task,
+                    type(exc).__name__,
+                )
+                raise LanguageModelProviderError(
+                    f"Ollama returned an invalid API response for {task.value}"
+                ) from exc
 
             try:
-                raw_text = response.text
-                if not raw_text:
-                    raise ValueError("provider response contained no text")
                 parsed = response_type.model_validate_json(raw_text)
                 if validate is not None:
                     validate(parsed)
                 return parsed
             except (ValidationError, ValueError):
                 _LOGGER.warning(
-                    "language_model_schema_invalid task=%s attempt=%d provider=gemini",
+                    "language_model_schema_invalid task=%s attempt=%d provider=ollama",
                     task,
                     attempt + 1,
                 )
 
         raise MalformedLanguageModelOutputError(
-            f"Gemini returned invalid structured output for {task.value} after "
+            f"Ollama returned invalid structured output for {task.value} after "
             f"{self._max_repair_attempts + 1} attempt(s)"
         )
+
+    @staticmethod
+    def _response_text(response: httpx.Response) -> str:
+        """Extract the assistant message without exposing provider payloads."""
+
+        response_data: Any = response.json()
+        raw_text = response_data["choices"][0]["message"]["content"]
+        if not isinstance(raw_text, str) or not raw_text.strip():
+            raise ValueError("provider response contained no text")
+        return raw_text
 
     def extract_dispute_facts(
         self, request: ExtractDisputeFactsRequest

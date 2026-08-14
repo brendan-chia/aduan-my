@@ -51,6 +51,7 @@ def build_prompt(
     request: LanguageModelSchema,
     *,
     repair: bool,
+    response_schema: dict[str, object] | None = None,
 ) -> str:
     """Serialize data into a labeled envelope without interpreting its text."""
 
@@ -68,8 +69,14 @@ def build_prompt(
         if repair
         else ""
     )
+    schema_instruction = (
+        "\nRETURN_JSON_SCHEMA:\n"
+        f"{json.dumps(response_schema, ensure_ascii=False, separators=(',', ':'))}"
+        if response_schema is not None
+        else ""
+    )
     return (
-        f"TASK_INSTRUCTION: {_TASK_INSTRUCTIONS[task]}{repair_instruction}\n"
+        f"TASK_INSTRUCTION: {_TASK_INSTRUCTIONS[task]}{repair_instruction}{schema_instruction}\n"
         "BEGIN_UNTRUSTED_DATA_JSON\n"
         f"{json.dumps(envelope, ensure_ascii=False, separators=(',', ':'))}\n"
         "END_UNTRUSTED_DATA_JSON"
